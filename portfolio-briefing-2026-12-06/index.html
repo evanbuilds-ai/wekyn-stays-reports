@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WEKYN Portfolio — Weekly Portfolio Revenue Briefing — December 6, 2026</title>
+<style>
+  /* ═══ WEKYN STAYS report system — forest-green comp-report standard ═══
+     Fill every TOKEN placeholder. Keep this CSS and page structure intact — content
+     goes into the injection points marked with INJECT comments. */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --forest:      #1f3c34;   /* deep forest — headers, primary */
+    --forest-deep: #23312c;   /* darkest ink-green */
+    --sage:        #4b7c6b;   /* sage accent */
+    --sage-pale:   #eef3ef;   /* pale sage wash */
+    --sage-mist:   #cfe0d8;   /* sage border */
+    --green:       #2e7d4f;   /* pass / positive */
+    --gold:        #8a6d1f;   /* WEKYN gold — highlights */
+    --gold-pale:   #fdf8ec;   /* cream gold wash */
+    --gold-soft:   #ecdfc0;   /* gold border */
+    --clay:        #b5583f;   /* terracotta — flags / urgent */
+    --clay-pale:   #f9ede9;   /* clay wash */
+    --stone:       #8a8577;   /* warm gray — secondary text */
+    --mist:        #6b7a72;   /* green-gray — captions */
+    --cream:       #f7f5f0;   /* page */
+    --linen:       #efece3;   /* panel */
+    --sand:        #e6e1d5;   /* rules / borders */
+    --paper:       #fffdf9;   /* card surface */
+  }
+
+  body {
+    font-family: 'Avenir Next', 'Segoe UI', -apple-system, sans-serif;
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--forest-deep);
+    background: var(--cream);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .report {
+    max-width: 940px;
+    margin: 0 auto;
+    background: var(--paper);
+    box-shadow: 0 6px 36px rgba(31, 60, 52, 0.16);
+  }
+
+  /* ─── Header ─── */
+  .hero {
+    background: linear-gradient(135deg, var(--forest) 0%, var(--forest-deep) 100%);
+    color: #fff;
+    padding: 42px 46px 30px;
+  }
+  .wordmark {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold-soft);
+    margin-bottom: 14px;
+  }
+  .wordmark span { color: #fff; opacity: 0.55; letter-spacing: 2px; font-weight: 500; }
+  .hero h1 {
+    font-size: 38px;
+    font-weight: 700;
+    line-height: 1.08;
+    letter-spacing: -0.5px;
+    margin-bottom: 6px;
+  }
+  .hero .market {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--sage-mist);
+    letter-spacing: 0.4px;
+  }
+  .hero-rule { height: 1px; background: rgba(255,255,255,0.16); margin: 22px 0 18px; }
+  .meta { display: flex; flex-wrap: wrap; }
+  .meta div {
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.55);
+    padding-right: 26px;
+    margin-right: 26px;
+    border-right: 1px solid rgba(255,255,255,0.15);
+  }
+  .meta div:last-child { border-right: none; margin-right: 0; padding-right: 0; }
+  .meta b {
+    display: block;
+    font-size: 15px;
+    font-weight: 700;
+    color: #fff;
+    text-transform: none;
+    letter-spacing: 0;
+    margin-top: 3px;
+  }
+  .meta b.gold { color: #d9bd6a; }
+
+  /* ─── Score band ─── */
+  .score-band {
+    background: var(--gold);
+    color: #fff;
+    padding: 12px 46px;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    flex-wrap: wrap;
+  }
+  .score-band .label { font-size: 11px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; opacity: 0.85; }
+  .score-band .num { font-size: 24px; font-weight: 800; letter-spacing: -0.5px; }
+  .score-band .desc { font-size: 12.5px; font-weight: 500; flex: 1; opacity: 0.95; }
+
+  /* ─── Opportunity banner ─── */
+  .opportunity {
+    background: var(--sage);
+    color: #fff;
+    padding: 15px 46px;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.45;
+  }
+  .opportunity::before { content: '✦  '; color: var(--gold-soft); }
+
+  /* ─── Body ─── */
+  .body { padding: 34px 46px 50px; }
+
+  /* KPI cards */
+  .kpis {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(138px, 1fr));
+    gap: 10px;
+    margin-bottom: 30px;
+  }
+  .kpi {
+    background: var(--forest);
+    border-radius: 6px;
+    padding: 14px 14px 12px;
+    border-bottom: 3px solid var(--sage);
+  }
+  .kpi.gold  { border-bottom-color: #d9bd6a; }
+  .kpi.green { border-bottom-color: #5eae82; }
+  .kpi.clay  { border-bottom-color: var(--clay); }
+  .kpi .k-label { font-size: 9px; font-weight: 700; letter-spacing: 1.3px; text-transform: uppercase; color: var(--sage-mist); opacity: 0.8; margin-bottom: 5px; }
+  .kpi .k-value { font-size: 22px; font-weight: 800; color: #fff; letter-spacing: -0.5px; line-height: 1; }
+  .kpi.gold  .k-value { color: #d9bd6a; }
+  .kpi.green .k-value { color: #7fc9a0; }
+  .kpi.clay  .k-value { color: #e5a896; }
+  .kpi .k-sub { font-size: 10px; color: var(--sage-mist); opacity: 0.7; margin-top: 4px; }
+
+  /* Sections */
+  .section { margin-bottom: 36px; }
+  .sec-head {
+    display: flex;
+    align-items: center;
+    border-radius: 5px;
+    overflow: hidden;
+    margin-bottom: 14px;
+  }
+  .sec-mark {
+    width: 40px;
+    align-self: stretch;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 800;
+    color: #fff;
+    background: var(--sage);
+  }
+  .sec-head.pass  .sec-mark { background: var(--green); }
+  .sec-head.watch .sec-mark { background: var(--gold); }
+  .sec-head.flag  .sec-mark { background: var(--clay); }
+  .sec-head.na    .sec-mark { background: var(--stone); }
+  .sec-title {
+    flex: 1;
+    background: var(--forest);
+    color: #fff;
+    padding: 10px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .sec-title h2 { font-size: 13.5px; font-weight: 700; letter-spacing: 0.6px; text-transform: uppercase; }
+  .pill {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 20px;
+    white-space: nowrap;
+  }
+  .pill-pass  { background: var(--green); color: #fff; }
+  .pill-watch { background: var(--gold);  color: #fff; }
+  .pill-flag  { background: var(--clay);  color: #fff; }
+  .pill-na    { background: var(--stone); color: #fff; }
+
+  /* Tables */
+  table { width: 100%; border-collapse: collapse; font-size: 13px; margin-bottom: 10px; }
+  thead th {
+    background: var(--sage-pale);
+    color: var(--forest);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.1px;
+    text-transform: uppercase;
+    text-align: left;
+    padding: 9px 12px;
+    border-bottom: 2px solid var(--sage-mist);
+  }
+  tbody td {
+    padding: 9px 12px;
+    border-bottom: 1px solid var(--sand);
+    vertical-align: top;
+    line-height: 1.45;
+  }
+  tbody tr:nth-child(even) { background: var(--cream); }
+
+  /* Status chips */
+  .st { display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 3px; white-space: nowrap; }
+  .st-pass  { background: #e4f0e8; color: var(--green); }
+  .st-watch { background: var(--gold-pale); color: var(--gold); }
+  .st-flag  { background: var(--clay-pale); color: var(--clay); }
+  .st-na    { background: var(--linen); color: var(--stone); }
+
+  /* ─── Pricing error audit: severity accents ───
+     Accents only — the page stays forest-green. Each chip pairs a tinted ground
+     with a darkened ink of the same hue so contrast clears WCAG AA at 11px, and
+     carries a left bar so severity survives greyscale printing and colour-blind
+     readers. */
+  .sev { display: inline-block; font-size: 10px; font-weight: 800; letter-spacing: 0.6px;
+         text-transform: uppercase; padding: 3px 8px; border-radius: 3px;
+         white-space: nowrap; border-left: 3px solid currentColor; }
+  .sev-blunder    { background: #f7e4df; color: #8c3620; }  /* red    — 30%+ outside */
+  .sev-mistake    { background: #fbeedb; color: #8a5312; }  /* orange — 20–30% */
+  .sev-inaccuracy { background: #f7f0d2; color: #6f5c13; }  /* yellow — 10–20% */
+
+  /* Row tint echoes the severity without shouting over the table. */
+  tbody tr.row-blunder    td { background: #fdf6f4; }
+  tbody tr.row-mistake    td { background: #fdf9f2; }
+  tbody tr.row-inaccuracy td { background: #fbfaf1; }
+
+  /* Band and money cells */
+  .pea-band  { font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--mist); }
+  .pea-was   { font-variant-numeric: tabular-nums; white-space: nowrap; font-weight: 700; }
+  .pea-pct   { font-variant-numeric: tabular-nums; white-space: nowrap; font-weight: 800; }
+  .pea-step  { font-size: 11px; color: var(--mist); white-space: nowrap; }
+  .pea-why   { font-size: 12px; line-height: 1.45; color: #4a5650; min-width: 260px; }
+
+  /* Wide tables scroll inside their own container — the page body never does. */
+  .tbl-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch;
+                border: 1px solid var(--sand); border-radius: 5px; margin-bottom: 10px; }
+  .tbl-scroll table { margin-bottom: 0; min-width: 820px; }
+  .tbl-scroll table thead th:first-child,
+  .tbl-scroll table tbody td:first-child { padding-left: 14px; }
+  .sub-head { font-size: 11px; font-weight: 800; letter-spacing: 1.1px; text-transform: uppercase;
+              color: var(--forest); margin: 18px 0 8px; display: flex; align-items: center; gap: 8px; }
+  .sub-head::before { content: ''; width: 16px; height: 2px; background: var(--sage); }
+
+  /* Callouts */
+  .callout {
+    border-radius: 5px;
+    padding: 13px 16px;
+    margin: 10px 0;
+    font-size: 13px;
+    line-height: 1.55;
+  }
+  .callout.note    { background: var(--sage-pale); border: 1px solid var(--sage-mist); }
+  .callout.gold    { background: var(--gold-pale); border: 1px solid var(--gold-soft); }
+  .callout.urgent  { background: var(--clay-pale); border: 1px solid #e0b7a9; }
+  .callout .c-title { font-weight: 700; font-size: 11px; letter-spacing: 0.8px; text-transform: uppercase; margin-bottom: 4px; }
+  .callout.note   .c-title { color: var(--sage); }
+  .callout.gold   .c-title { color: var(--gold); }
+  .callout.urgent .c-title { color: var(--clay); }
+
+  /* Action list (fix list) */
+  .action {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    background: var(--paper);
+    border: 1px solid var(--sand);
+    border-radius: 5px;
+    padding: 12px 14px;
+    margin-bottom: 6px;
+    font-size: 13px;
+  }
+  .action.hot { background: var(--gold-pale); border-color: var(--gold-soft); }
+  .action.urgent { background: var(--clay-pale); border-color: #e0b7a9; }
+  .a-id {
+    font-size: 11px;
+    font-weight: 800;
+    min-width: 30px;
+    height: 22px;
+    padding: 0 6px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--forest);
+    color: #d9bd6a;
+    margin-top: 1px;
+  }
+  .action.hot .a-id { background: var(--gold); color: #fff; }
+  .action.urgent .a-id { background: var(--clay); color: #fff; }
+  .a-body { flex: 1; }
+  .a-title { font-weight: 700; }
+  .a-detail { color: #4a5650; margin-top: 2px; font-size: 12.5px; }
+  .a-tags { display: flex; gap: 6px; margin-top: 6px; flex-wrap: wrap; }
+  .tag {
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 0.7px;
+    text-transform: uppercase;
+    padding: 2px 7px;
+    border-radius: 3px;
+  }
+  .tag-impact-high { background: var(--clay);  color: #fff; }
+  .tag-impact-med  { background: var(--gold);  color: #fff; }
+  .tag-impact-low  { background: var(--stone); color: #fff; }
+  .tag-api  { background: var(--sage);   color: #fff; }
+  .tag-ui   { background: var(--forest); color: #d9bd6a; }
+  .tag-when { background: var(--linen);  color: var(--mist); }
+
+  /* Wins */
+  .wins { list-style: none; }
+  .wins li {
+    padding: 8px 0 8px 26px;
+    position: relative;
+    border-bottom: 1px solid var(--sand);
+    font-size: 13px;
+  }
+  .wins li::before { content: '✓'; position: absolute; left: 4px; color: var(--green); font-weight: 800; }
+
+  /* Footer */
+  .foot {
+    background: var(--forest);
+    color: var(--sage-mist);
+    font-size: 11px;
+    padding: 16px 46px;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .foot .fm { color: var(--gold-soft); letter-spacing: 2px; text-transform: uppercase; font-weight: 700; font-size: 10px; }
+
+  @media print {
+    body { background: #fff; }
+    .report { box-shadow: none; max-width: 100%; }
+    .section { page-break-inside: avoid; }
+    .hero, thead th, .sec-mark, .sec-title, .kpi, .score-band, .opportunity { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+  @media (max-width: 640px) {
+    .hero, .body, .foot, .score-band, .opportunity { padding-left: 20px; padding-right: 20px; }
+    .hero h1 { font-size: 27px; }
+    .kpis { grid-template-columns: 1fr 1fr; }
+    .meta { flex-direction: column; gap: 10px; }
+    .meta div { border-right: none; }
+  }
+</style>
+</head>
+<body>
+<div class="report">
+
+  <div class="hero">
+    <div class="wordmark">WEKYN Stays <span>· Where Everyone Knows Your Name</span></div>
+    <h1>WEKYN Portfolio</h1>
+    <div class="market">Weekly Portfolio Revenue Briefing · Crosslake &amp; Brainerd Lakes, MN · Minneapolis, MN · Memphis, TN</div>
+    <div class="hero-rule"></div>
+    <div class="meta">
+      <div>Date <b>December 6, 2026</b></div>
+      <div>Score <b class="gold">6/10</b></div>
+      <div>Status <b>Strong month, thin winter</b></div>
+      <div>Actions <b>12</b></div>
+      <div>Data <b>PL/OR/RB</b></div>
+    </div>
+  </div>
+
+  <div class="score-band">
+    <span class="label">Bottom line</span>
+    <span class="num">6/10</span>
+    <span class="desc">The next 30 days are well ahead of last year, led by Golden Wings and Havilah's Christmas week. Past New Year the calendar is emptier than it was a year ago, and four homes still have Christmas week to sell.</span>
+  </div>
+
+  <div class="opportunity"><b>About $13,800 of Christmas-to-New-Year rent is still unsold.</b> Rustic Ridge ($4,046), Loon Cabin ($3,156), Butterfield ($3,022), Twelfth &amp; Home ($2,273) and Havilah ($1,325) have open nights between Dec 23 and Jan 2 at today's asking prices, 17 to 27 days out. Most of those nights are priced 15% to 50% above the algorithm. This is the last window to sell them.</div>
+
+  <div class="body">
+
+    <div class="kpis">
+      <div class="kpi green"><div class="k-label">RevPAR Next 30</div><div class="k-value">$90</div><div class="k-sub">vs $65 same day LY (+39.5%)</div></div>
+<div class="kpi green"><div class="k-label">Booked Rent Next 30</div><div class="k-value">$17,210</div><div class="k-sub">vs $12,850 LY (+33.9%)</div></div>
+<div class="kpi clay"><div class="k-label">RevPAR Next 90</div><div class="k-value">$35</div><div class="k-sub">vs $39 LY (-11.8%)</div></div>
+<div class="kpi gold"><div class="k-label">ADR Next 90</div><div class="k-value">$365</div><div class="k-sub">vs $338 LY (+7.9%), 58 nights vs 66</div></div>
+<div class="kpi clay"><div class="k-label">Holiday Rent Unsold</div><div class="k-value">$13.8K</div><div class="k-sub">Dec 23-Jan 2, five homes, asking</div></div>
+      
+    </div>
+
+    <div class="section"><div class="sec-head watch"><div class="sec-mark">P</div><div class="sec-title"><h2>Portfolio Pacing, Measured Against the Same Day Last Year</h2><span class="pill pill-watch">Watch</span></div></div>
+<table><thead><tr><th style="width:24%">Check</th><th style="width:12%">Status</th><th>Detail</th></tr></thead><tbody>
+<tr><td>Next 30 days</td><td><span class="st st-pass">Pass</span></td><td><b>46 booked nights vs 38</b> at this point last year (+21.1%). Rent <b>$17,210 vs $12,850</b> (+33.9%). ADR $374 vs $338, <b>RevPAR $90 vs $65 (+39.5%)</b>. Golden Wings and Havilah's Christmas week carry it.</td></tr>
+<tr><td>Next 60 days</td><td><span class="st st-watch">Watch</span></td><td>55 nights vs 60 (-8.3%). Rent $20,438 vs $19,700 (+3.7%). ADR $372 vs $328, <b>RevPAR $51 vs $52 (-2.5%)</b>.</td></tr>
+<tr><td>Next 90 days</td><td><span class="st st-flag">Flag</span></td><td>58 nights vs 66 (-12.1%). Rent $21,159 vs $22,312 (-5.2%). ADR is up 7.9% ($365 vs $338) but <b>RevPAR is down 11.8% ($35 vs $39)</b>. Rate is up and the calendar is emptier, which is the pattern we watch for.</td></tr>
+<tr><td>Next 180 days</td><td><span class="st st-watch">Watch</span></td><td>73 nights vs 75 (-2.7%). Rent $26,685 vs $24,833 (+7.5%). RevPAR $22 vs $21 (+2.7%).</td></tr>
+<tr><td>Where the gap is</td><td><span class="st st-flag">Flag</span></td><td>Border Point holds <b>9 nights vs 22</b> for the next 90 days ($4,438 vs $10,711, RevPAR $55 vs $122). Rustic Ridge holds 3 vs 6 ($1,513 vs $2,813). January and February are nearly empty on both Fawn Lake homes.</td></tr>
+<tr><td>Market direction</td><td><span class="st st-watch">Watch</span></td><td>PriceLabs comp sets read <b>significantly better than last year</b> for Border Point, Rustic Ridge, Loon Cabin, Golden Wings and Twelfth &amp; Home, at par for Havilah, and significantly worse for Butterfield. PriceLabs gives direction only, no percentage, so no market pace number is shown. Being behind last year while the market is ahead means the Jan-Feb gap is ours, not the market's.</td></tr>
+<tr><td>Revenue Plan, December</td><td><span class="st st-watch">Watch</span></td><td>Golden Wings $6,280 on the books vs $2,804 expected (224%). Havilah $5,337 vs $3,115 (171%). Twelfth &amp; Home $1,165 vs $1,751 (67%). Border Point $2,968 vs $6,098 (49%). Loon Cabin $433 vs $2,268 (19%). Rustic Ridge $0 vs $1,444. Butterfield $0 vs $1,973.</td></tr>
+<tr><td>Revenue Plan, January</td><td><span class="st st-watch">Watch</span></td><td>Rustic Ridge $1,513 vs $1,513 (100%). Loon Cabin $867 vs $867 (100%). Butterfield $737 vs $1,499 (49%). Golden Wings $1,782 vs $4,132 (43%). Border Point $1,470 vs $5,684 (26%). Havilah $0 vs $1,539. Twelfth &amp; Home $0 vs $1,372.</td></tr>
+</tbody></table>
+<div class="callout note"><div class="c-title">How to read pacing</div>Last year's side counts only bookings that existed on 2025-12-07, the same lead time we are at today. Rent only, with owner and maintenance blocks removed from available nights. Twelfth &amp; Home now has stays, so it is counted in the totals for the first time. Pinewood Lake Retreat is not producing and is left out. Plan figures are projections from the Revenue Plan workbooks, never budgets. November's win-or-lose verdicts wait for the monthly workbook refresh, which adds comp RevPAR.</div>
+</div>
+<div class="section"><div class="sec-head watch"><div class="sec-mark">1</div><div class="sec-title"><h2>Border Point Lodge · Crosslake</h2><span class="pill pill-watch">Watch</span></div></div>
+<table><thead><tr><th style="width:24%">Check</th><th style="width:12%">Status</th><th>Detail</th></tr></thead><tbody>
+<tr><td>PriceLabs health</td><td><span class="st st-pass">Pass</span></td><td>Blue, outperforming. December occupancy 46% vs market 17%. Next 60 days 23% vs market 10%.</td></tr>
+<tr><td>Pacing vs last year</td><td><span class="st st-flag">Flag</span></td><td>Next 30: 9 nights vs 11, rent $4,438 vs $5,819, ADR $493 vs $529, RevPAR $211 vs $208. Next 90: <b>9 nights vs 22</b>, rent -58.6%, ADR $493 vs $487, <b>RevPAR $55 vs $122</b>.</td></tr>
+<tr><td>Inventory, next 90</td><td><span class="st st-watch">Watch</span></td><td>9 booked · 76 open · 5 blocked. Blocks: Dec 16 photos, Dec 27-30 titled "Yasmin and family coming back". Dec 23-26 is a quote hold, so it still shows open in PriceLabs at $401-$574 with a 4-night minimum.</td></tr>
+<tr><td>Cancellation to refill</td><td><span class="st st-flag">Flag</span></td><td>The Dec 11-13 Vrbo stay canceled. Fri and Sat are open at $314 and $308, already 19% under the algorithm ($389, $383), and 5 days out. Minimum is 1 night, so price and visibility are the only levers left.</td></tr>
+<tr><td>January-February</td><td><span class="st st-flag">Flag</span></td><td>Only Jan 1-2 is booked after New Year. Open nights average $370 in January and $391 in February. The audit shows winter weekends priced far over what they sold for last year: Fri Jan 29 at $430 against a $200 sale.</td></tr>
+<tr><td>Price vs algorithm</td><td><span class="st st-pass">Pass</span></td><td>December open nights average $368 vs $391 algorithm (-6%). 0% of the next 90 days at minimum price. Base $475 vs $487 recommended.</td></tr>
+<tr><td>Min stay</td><td><span class="st st-watch">Watch</span></td><td>Open nights next 90: 50 at 2 nights, 15 at 3, 4 at 4, 7 at 1. Winter Fridays still carry 3 nights against our 2-night winter rule (R31).</td></tr>
+<tr><td>Ladder and notes</td><td><span class="st st-pass">Pass</span></td><td>$249 / $475 / $1,650, unchanged since Nov 9. Neil's Dec 2 note documents the Jun-Aug midweek overrides.</td></tr>
+</tbody></table>
+</div>
+<div class="section"><div class="sec-head pass"><div class="sec-mark">2</div><div class="sec-title"><h2>Golden Wings · Memphis</h2><span class="pill pill-pass">Pass</span></div></div>
+<table><thead><tr><th style="width:24%">Check</th><th style="width:12%">Status</th><th>Detail</th></tr></thead><tbody>
+<tr><td>PriceLabs health</td><td><span class="st st-pass">Pass</span></td><td>Blue, outperforming. Next 7 days 86% vs market 62%. Next 30 days 73% vs 63% at this point last year.</td></tr>
+<tr><td>Pacing vs last year</td><td><span class="st st-pass">Pass</span></td><td>Next 30: 22 nights vs 19, rent $4,970 vs $4,209 (+18.1%), ADR $226 vs $222, <b>RevPAR $166 vs $140 (+18.1%)</b>. Next 90: 29 vs 31 nights, rent +7.0%, ADR $230 vs $201, RevPAR $74 vs $69.</td></tr>
+<tr><td>New bookings, verified</td><td><span class="st st-pass">Pass</span></td><td>A 13-night Airbnb stay for Dec 7-20 was booked Dec 2 ($2,736 rent, $210 a night). PriceLabs shows 14 nights picked up in 7 days and last booked Dec 6. It replaced three canceled December stays.</td></tr>
+<tr><td>Inventory, next 90</td><td><span class="st st-pass">Pass</span></td><td>29 booked · 61 open · 0 blocked.</td></tr>
+<tr><td>Open holiday nights</td><td><span class="st st-watch">Watch</span></td><td>Dec 27-29 reopened after a cancellation and sit at $193-$228 against $261-$278 algorithm. Dec 20-21 are open at $192 and $203. Jan 8-11 also canceled and is open.</td></tr>
+<tr><td>Min stay</td><td><span class="st st-flag">Flag</span></td><td>54 of 61 open nights carry a 3-night minimum. Our Memphis rule is 2 nights, 1 inside 7 days (R26, R52). January sits at 43% of plan and February at 18%.</td></tr>
+<tr><td>Audit</td><td><span class="st st-watch">Watch</span></td><td>One Blunder: Mon Jan 18 (MLK) at $172 vs a $340 sale on the same date last year.</td></tr>
+<tr><td>Ladder and notes</td><td><span class="st st-pass">Pass</span></td><td>$120 / $245 / $700, unchanged. Base equals the $245 recommendation.</td></tr>
+</tbody></table>
+</div>
+<div class="section"><div class="sec-head flag"><div class="sec-mark">3</div><div class="sec-title"><h2>Rustic Ridge Lodge · Crosslake</h2><span class="pill pill-flag">Flag</span></div></div>
+<table><thead><tr><th style="width:24%">Check</th><th style="width:12%">Status</th><th>Detail</th></tr></thead><tbody>
+<tr><td>PriceLabs health</td><td><span class="st st-watch">Watch</span></td><td>Yellow, catching up. December 8% vs market 17%. No pickup in 30 days. Last booked Nov 2.</td></tr>
+<tr><td>Pacing vs last year</td><td><span class="st st-flag">Flag</span></td><td>Next 30: <b>0 nights vs 3</b>, $0 vs $1,444. Next 90: 3 vs 6 nights, rent $1,513 vs $2,813 (-46.2%), ADR $504 vs $469, <b>RevPAR $17 vs $32</b>.</td></tr>
+<tr><td>Inventory, next 90</td><td><span class="st st-flag">Flag</span></td><td>3 booked (Jan 15-17) · 85 open · 2 blocked (Dec 14-15 photos).</td></tr>
+<tr><td>Price vs algorithm</td><td><span class="st st-flag">Flag</span></td><td>December open nights average <b>$298 vs $245 algorithm (+22%)</b>. Fri Dec 11 is $289 vs $226. The whole holiday week Dec 23-Jan 2 is open: 11 nights asking $4,046, each 15-28% above the algorithm, with a 3-night minimum.</td></tr>
+<tr><td>Airbnb funnel (RankBreeze)</td><td><span class="st st-pass">Pass</span></td><td>Clicks have recovered. Click-through rate is 28.3% vs 18.5% for similar homes, up from 2.45% in October. December so far: 613 first-page impressions, 261 views, 0 bookings. First-page competitors' median is $408, so we are under them and still not converting. The lead-photo work (R16) did its job. What is left is price against the algorithm and the 3-night holiday minimum.</td></tr>
+<tr><td>Min stay</td><td><span class="st st-watch">Watch</span></td><td>Open nights next 90: 48 at 2 nights, 27 at 3, 10 at 1.</td></tr>
+<tr><td>Revenue Plan</td><td><span class="st st-flag">Flag</span></td><td>December $0 vs $1,444 expected. January $1,513 vs $1,513. February $0 vs $2,180.</td></tr>
+<tr><td>Ladder and notes</td><td><span class="st st-watch">Watch</span></td><td>$200 / $374 / $1,590. Max moved from $1,500 with no note. Base is $16 over the $358 recommendation.</td></tr>
+</tbody></table>
+<div class="callout note"><div class="c-title">Hot tub and sauna</div>Both were due by the end of November and there is a photo block on Dec 14-15. Nothing is priced or marketed for them until Evan confirms they are working and photographed.</div>
+</div>
+<div class="section"><div class="sec-head flag"><div class="sec-mark">4</div><div class="sec-title"><h2>Butterfield Retreat · Emily</h2><span class="pill pill-flag">Flag</span></div></div>
+<table><thead><tr><th style="width:24%">Check</th><th style="width:12%">Status</th><th>Detail</th></tr></thead><tbody>
+<tr><td>PriceLabs health</td><td><span class="st st-flag">Flag</span></td><td>Red, needs attention. December 4% vs market 15%. Next 60 days 5% vs 11%.</td></tr>
+<tr><td>New booking, verified</td><td><span class="st st-pass">Pass</span></td><td>Jan 8-10 on Airbnb, $737 rent, booked today (OwnerRez booked date Dec 6). PriceLabs has not refreshed yet and still shows Oct 30 as the last booking.</td></tr>
+<tr><td>Pacing</td><td><span class="st st-watch">Watch</span></td><td>No booked nights in the next 30 days. 2 nights and $737 in the next 90. Last year's side is empty because the home was not ours yet, so there is no year-over-year read.</td></tr>
+<tr><td>Inventory, next 90</td><td><span class="st st-flag">Flag</span></td><td>0 booked in December · 87 open · 3 blocked (Dec 31-Jan 2 owner block).</td></tr>
+<tr><td>Price vs algorithm</td><td><span class="st st-flag">Flag</span></td><td>December open nights average <b>$312 vs $262 algorithm (+19%)</b>. Dec 13-17 sit at $297-$307 against $212-$229 (+35%). Christmas week Dec 23-30 is open, 8 nights asking $3,022.</td></tr>
+<tr><td>Airbnb funnel (RankBreeze)</td><td><span class="st st-watch">Watch</span></td><td>#5 of 320, page 1. Click-through 12.7% vs 14.8% similar, 0 wishlists vs 2. December: 353 impressions, 55 views, 0 bookings. First-page competitors' median is $360, and our holiday asks run $320-$408.</td></tr>
+<tr><td>Market</td><td><span class="st st-watch">Watch</span></td><td>The only comp set reading significantly worse than last year. Comp median $504 comes from larger homes, so the audit's under-floor flags here are soft.</td></tr>
+<tr><td>Revenue Plan</td><td><span class="st st-flag">Flag</span></td><td>December $0 vs $1,973 expected. January $737 vs $1,499 (49%).</td></tr>
+<tr><td>Ladder and notes</td><td><span class="st st-pass">Pass</span></td><td>$200 / $384 / $1,600, unchanged. Base is $16 over the $368 recommendation. Minimum-price override of $190 on Dec 7-10.</td></tr>
+</tbody></table>
+<div class="callout note"><div class="c-title">Hot tub</div>Due about Nov 14. Not on the listing or in pricing until Evan confirms it is working and photographed.</div>
+</div>
+<div class="section"><div class="sec-head flag"><div class="sec-mark">5</div><div class="sec-title"><h2>Loon Cabin · Aitkin</h2><span class="pill pill-flag">Flag</span></div></div>
+<table><thead><tr><th style="width:24%">Check</th><th style="width:12%">Status</th><th>Detail</th></tr></thead><tbody>
+<tr><td>Cancellation</td><td><span class="st st-flag">Flag</span></td><td>The Dec 20-26 Vrbo Christmas stay canceled. December on the books fell from $2,879 on Nov 9 to <b>$433 against a $2,268 plan (19%)</b>.</td></tr>
+<tr><td>Holiday premiums still on</td><td><span class="st st-flag">Flag</span></td><td>Dec 16-30 is now open, 15 nights asking $4,613, and still carries the +30% to +50% premiums set when the week was expected to sell. Dec 16 is $286 against $170 algorithm (+68%). Dec 21-30 runs $253-$350 against $183-$309.</td></tr>
+<tr><td>PriceLabs health</td><td><span class="st st-watch">Watch</span></td><td>Yellow, catching up. No pickup in 30 days. Last booked Oct 19.</td></tr>
+<tr><td>Pacing</td><td><span class="st st-watch">Watch</span></td><td>3 nights and $1,300 in the next 90 days (Dec 31-Jan 2, booked direct). Last year's side is empty, so no year-over-year read.</td></tr>
+<tr><td>Inventory, next 90</td><td><span class="st st-flag">Flag</span></td><td>3 booked · 82 open · 5 blocked (Dec 10-14 maintenance and seasonal work).</td></tr>
+<tr><td>Min stay</td><td><span class="st st-pass">Pass</span></td><td>45 open nights at 1 night, 37 at 2. Neil's October change still holds.</td></tr>
+<tr><td>Ladder and notes</td><td><span class="st st-watch">Watch</span></td><td>$135 / $290 / $1,400. Minimum moved from $170 to $135 with no note. Base is $11 over the $279 recommendation.</td></tr>
+<tr><td>Audit</td><td><span class="st st-watch">Watch</span></td><td>Under-floor flags against a $392 comp median are market-only evidence and capped at Inaccuracy. Low confidence: this home has 18 stays of history, so its min-stay rule is borrowed from Crosslake.</td></tr>
+</tbody></table>
+</div>
+<div class="section"><div class="sec-head pass"><div class="sec-mark">6</div><div class="sec-title"><h2>Havilah House · Crosslake (Whitefish Chain)</h2><span class="pill pill-pass">Pass</span></div></div>
+<table><thead><tr><th style="width:24%">Check</th><th style="width:12%">Status</th><th>Detail</th></tr></thead><tbody>
+<tr><td>Back in business</td><td><span class="st st-pass">Pass</span></td><td>First booking since the permit block: <b>Dec 23-31, 9 nights on Airbnb, $5,337 rent ($593 a night)</b>, booked Nov 18. PriceLabs also shows a last-booked date of Nov 29 and 2 reservations in 15 days. The second one is not in OwnerRez through June 5, so it is either a summer stay or a change to this one. Not verified.</td></tr>
+<tr><td>PriceLabs health</td><td><span class="st st-pass">Pass</span></td><td>Green, performing well. December 35% vs market 18%. Next 60 days 15% vs 12%.</td></tr>
+<tr><td>Pacing vs last year</td><td><span class="st st-pass">Pass</span></td><td>Next 90: 9 nights vs 7, rent <b>$5,337 vs $2,556 (+108.8%)</b>, ADR $593 vs $365, <b>RevPAR $59 vs $29</b>. Last year's summer and fall were limited by city permitting, so that stretch is never read as weak demand.</td></tr>
+<tr><td>Revenue Plan</td><td><span class="st st-pass">Pass</span></td><td>December $5,337 vs $3,115 expected (171%). January $0 vs $1,539 and February $0 vs $1,255 are the next months to fill.</td></tr>
+<tr><td>Inventory, next 90</td><td><span class="st st-watch">Watch</span></td><td>9 booked · 81 open · 0 blocked. The permit block is gone.</td></tr>
+<tr><td>Price vs algorithm</td><td><span class="st st-watch">Watch</span></td><td>December open nights average $337 vs $308 algorithm (+9%). Jan 1-2 are open at $681 and $644 with a 3-night minimum. Neil added +10% to +15% on Dec 11-12, Dec 18-19, Jan 1-3 and Jan 15-16.</td></tr>
+<tr><td>Neil&#x27;s Dec 2 changes</td><td><span class="st st-pass">Pass</span></td><td>Base $480 to $523 on the PriceLabs recommendation, low and mid-season demand sensitivity moved to Moderately Aggressive, and summer midweek overrides. All documented in the notes. Max also moved $1,960 to $2,300, which is not in the note.</td></tr>
+<tr><td>Audit</td><td><span class="st st-watch">Watch</span></td><td>4 Blunders over the ceiling (Jan 1, Jan 29-30) compare against $192-$322 sales from before WEKYN managed the home, so the hold in R58 stands. 7 Mistakes under the floor.</td></tr>
+<tr><td>Min stay</td><td><span class="st st-pass">Pass</span></td><td>44 open nights at 2, 29 at 3, 8 at 1. Reads on its own 60 stays, not the Crosslake tables.</td></tr>
+</tbody></table>
+</div>
+<div class="section"><div class="sec-head watch"><div class="sec-mark">7</div><div class="sec-title"><h2>Twelfth &amp; Home · Minneapolis</h2><span class="pill pill-watch">Watch</span></div></div>
+<table><thead><tr><th style="width:24%">Check</th><th style="width:12%">Status</th><th>Detail</th></tr></thead><tbody>
+<tr><td>First stays</td><td><span class="st st-pass">Pass</span></td><td>Live and booking. Nov 23-29 (6 nights, $1,765) and <b>Dec 24-26 (3 nights, $1,165)</b>, all Airbnb, all booked between Nov 23 and Nov 29. November closed at $1,765 against a $179 plan.</td></tr>
+<tr><td>Status change</td><td><span class="st st-pass">Pass</span></td><td>The "Getting Property Ready" block is off and there are no blocks in the next 90 days. It is graded as a full property in its own Minneapolis market from this report on, and counted in portfolio pacing.</td></tr>
+<tr><td>PriceLabs health</td><td><span class="st st-flag">Flag</span></td><td>Red, needs attention. December 12% vs market 43%. Next 60 days 5% vs 26%. Minneapolis books 0-4 days out in December.</td></tr>
+<tr><td>Price vs algorithm</td><td><span class="st st-flag">Flag</span></td><td>Open nights average <b>$249 vs $215 algorithm in December (+16%)</b> and <b>$246 vs $191 in January (+29%)</b>. The comp median is $203 (middle half $164-$272). Base went $254 to $272 on Nov 30. PriceLabs' health check now recommends $252.</td></tr>
+<tr><td>Launch plan</td><td><span class="st st-watch">Watch</span></td><td>R56 called for pricing under the comp median for the first 5-10 stays, then stepping up. We are at 3 stays and above the median.</td></tr>
+<tr><td>Min stay</td><td><span class="st st-watch">Watch</span></td><td>83 of 87 open nights require 2 or 3 nights. No stays-based rule exists yet for this home, so Crosslake's rule is not borrowed.</td></tr>
+<tr><td>Inventory, next 90</td><td><span class="st st-watch">Watch</span></td><td>3 booked · 87 open · 0 blocked.</td></tr>
+<tr><td>Revenue Plan</td><td><span class="st st-watch">Watch</span></td><td>December $1,165 vs $1,751 expected (67%). January $0 vs $1,372.</td></tr>
+<tr><td>Audit</td><td><span class="st st-watch">Watch</span></td><td>Every flag here is market-only evidence and capped at Inaccuracy. 31 over-ceiling nights in May share one cause.</td></tr>
+<tr><td>Airbnb funnel</td><td><span class="st st-na">Info</span></td><td>No RankBreeze listing yet.</td></tr>
+</tbody></table>
+</div>
+<div class="section"><div class="sec-head na"><div class="sec-mark">i</div><div class="sec-title"><h2>Scope, Method and What Was Not Pulled</h2><span class="pill pill-na">Info</span></div></div>
+<table><thead><tr><th style="width:24%">Check</th><th style="width:12%">Status</th><th>Detail</th></tr></thead><tbody>
+<tr><td>Homes analyzed</td><td><span class="st st-na">Info</span></td><td>Border Point Lodge, Golden Wings, Rustic Ridge Lodge, Butterfield Retreat, Loon Cabin, Havilah House, Twelfth &amp; Home.</td></tr>
+<tr><td>Named, not analyzed</td><td><span class="st st-na">Info</span></td><td>Anderson Court and Pinewood Lake Retreat have no price ladder and no bookings (R23).</td></tr>
+<tr><td>Comp sets</td><td><span class="st st-na">Info</span></td><td>PriceLabs Market Dashboard sets, pulled today. Medians: Border Point $382 (35 homes), Golden Wings $162 (134), Rustic Ridge $291 (28), Butterfield $504 (51), Loon Cabin $392 (18), Havilah $543 (32), Twelfth &amp; Home $203 (34).</td></tr>
+<tr><td>Not pulled</td><td><span class="st st-na">Info</span></td><td>Per-competitor cleaning fees, so comparisons are nightly rate only. RankBreeze was pulled for Rustic Ridge and Butterfield only. Market pace is direction only.</td></tr>
+<tr><td>Drift since Nov 9</td><td><span class="st st-watch">Watch</span></td><td>Rustic Ridge max $1,500 to $1,590, Loon Cabin minimum $170 to $135, and Havilah max $1,960 to $2,300 have no note. Twelfth &amp; Home base $254 to $272 and Havilah base $480 to $523 are documented by Neil.</td></tr>
+</tbody></table>
+</div>
+    
+
+    <!-- ═══ PRICING ERROR AUDIT — auto-included on every deep-mode / report run ═══
+         Not on request. If the run is deep mode, these two tables are in the report.
+         Fill from the engine payload: scripts/pricing_error_audit.py -> top_upside /
+         top_downside / clusters / stop_gate / counts.
+         Method: references/pricing-error-audit.md -->
+    <div class="section">
+      <div class="sec-head flag">
+        <div class="sec-mark">±</div>
+        <div class="sec-title">
+          <h2>Pricing Error Audit — Unbooked Nights</h2>
+          <span class="pill pill-flag">605 flags</span>
+        </div>
+      </div>
+
+      <div class="callout note">
+        <div class="c-title">How to read this</div>
+        Every unbooked night in the next 180 days is graded against a <b>band</b>, not a
+        target price. The <b>floor</b> is what this unit actually booked at for that date last year.
+        The <b>ceiling</b> is the top of plausible (floor +30% where the market is stronger than last year, +20% at par, +10% where weaker). Distance outside the band
+        sets severity: <span class="sev sev-blunder">Blunder</span> 30%+ ·
+        <span class="sev sev-mistake">Mistake</span> 20–30% ·
+        <span class="sev sev-inaccuracy">Inaccuracy</span> 10–20%. Under 10% is noise and is not
+        listed. The <b>Evidence</b> column says which rung of the ladder produced the floor. Anything
+        at step 3 or below is capped at Inaccuracy on purpose, because a weak comparison must not
+        produce a confident flag.
+      </div>
+
+      <div class="callout gold">
+        <div class="c-title">Stop gate — where this is approximating</div>
+        <b>The method holds.</b> Floors at steps 1 to 3 come from real WEKYN stays in OwnerRez (116 last-year stays, rent only). Where it approximates: last year's rate is per reservation, so the per-night split uses each home's weekday and weekend profile from PriceLabs, blended across the whole window. Market strength is a label read from the PriceLabs occupancy narrative, not a computed index. The ceiling is a rule, not an observed booking. Last-year coverage is thin on Rustic Ridge (42 nights), Havilah (37), Loon Cabin (27), and zero on Butterfield and Twelfth &amp; Home, so their flags lean on sibling and market evidence and should be read as softer. Havilah's last-year stays were priced before WEKYN managed the home. Pinewood Lake Retreat was skipped because it has no price to grade.
+        
+      </div>
+
+      <div class="sub-head">Overpriced — above the ceiling</div>
+      <div class="tbl-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:14%">Listing</th>
+              <th style="width:9%">Date</th>
+              <th style="width:5%">Days out</th>
+              <th style="width:7%">Was</th>
+              <th style="width:7%">Floor</th>
+              <th style="width:7%">Ceiling</th>
+              <th style="width:6%">Outside</th>
+              <th style="width:9%">Severity</th>
+              <th style="width:11%">Evidence</th>
+              <th>Why</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="row-blunder"><td>Havilah House</td><td>Sat 1/30/27</td><td>55</td><td class="pea-was">$476</td><td class="pea-band">$192</td><td class="pea-band">$230</td><td class="pea-pct">+107%</td><td><span class="sev sev-blunder">Blunder</span></td><td class="pea-step">1 · same date LY</td><td class="pea-why" style="min-width:150px">Booked 2026-01-31 at $192/night (2-night stay, $386 rent, split by weekday profile).</td></tr>
+<tr class="row-blunder"><td>Havilah House</td><td>Fri 1/29/27</td><td>54</td><td class="pea-was">$472</td><td class="pea-band">$194</td><td class="pea-band">$233</td><td class="pea-pct">+103%</td><td><span class="sev sev-blunder">Blunder</span></td><td class="pea-step">1 · same date LY</td><td class="pea-why" style="min-width:150px">Booked 2026-01-30 at $194/night (2-night stay, $386 rent, split by weekday profile).</td></tr>
+<tr class="row-blunder"><td>Border Point Lodge</td><td>Wed 5/26/27</td><td>171</td><td class="pea-was">$671</td><td class="pea-band">$262</td><td class="pea-band">$341</td><td class="pea-pct">+97%</td><td><span class="sev sev-blunder">Blunder</span></td><td class="pea-step">2 · similar dates</td><td class="pea-why" style="min-width:150px">Median of 5 comparable Wednesday nights in Spring shoulder last year, holidays and event dates excluded.</td></tr>
+<tr class="row-blunder"><td>Border Point Lodge</td><td>Tue 5/25/27</td><td>170</td><td class="pea-was">$655</td><td class="pea-band">$257</td><td class="pea-band">$334</td><td class="pea-pct">+96%</td><td><span class="sev sev-blunder">Blunder</span></td><td class="pea-step">2 · similar dates</td><td class="pea-why" style="min-width:150px">Median of 4 comparable Tuesday nights in Spring shoulder last year, holidays and event dates excluded.</td></tr>
+<tr class="row-blunder"><td>Border Point Lodge</td><td>Mon 5/24/27</td><td>169</td><td class="pea-was">$646</td><td class="pea-band">$259</td><td class="pea-band">$336</td><td class="pea-pct">+92%</td><td><span class="sev sev-blunder">Blunder</span></td><td class="pea-step">2 · similar dates</td><td class="pea-why" style="min-width:150px">Median of 3 comparable Monday nights in Spring shoulder last year, holidays and event dates excluded.</td></tr>
+<tr class="row-blunder"><td>Havilah House</td><td>Fri 1/1/27</td><td>26</td><td class="pea-was">$681</td><td class="pea-band">$322</td><td class="pea-band">$386</td><td class="pea-pct">+76%</td><td><span class="sev sev-blunder">Blunder</span></td><td class="pea-step">1 · same date LY</td><td class="pea-why" style="min-width:150px">Booked 2026-01-01 at $322/night (3-night stay, $913 rent, split by weekday profile).</td></tr>
+<tr class="row-inaccuracy"><td>Twelfth &amp; Home</td><td>Sun 5/30/27</td><td>175</td><td class="pea-was">$446</td><td class="pea-band">$201</td><td class="pea-band">$261</td><td class="pea-pct">+71%</td><td><span class="sev sev-inaccuracy">Inaccuracy</span></td><td class="pea-step">4 · market only</td><td class="pea-why" style="min-width:150px">Market median $203 × Sun profile 0.99.</td></tr>
+<tr class="row-blunder"><td>Border Point Lodge</td><td>Fri 1/29/27</td><td>54</td><td class="pea-was">$430</td><td class="pea-band">$200</td><td class="pea-band">$259</td><td class="pea-pct">+66%</td><td><span class="sev sev-blunder">Blunder</span></td><td class="pea-step">1 · same date LY</td><td class="pea-why" style="min-width:150px">Booked 2026-01-30 at $200/night (2-night stay, $400 rent, split by weekday profile).</td></tr>
+<tr class="row-inaccuracy"><td>Twelfth &amp; Home</td><td>Mon 12/28/26</td><td>22</td><td class="pea-was">$357</td><td class="pea-band">$168</td><td class="pea-band">$219</td><td class="pea-pct">+63%</td><td><span class="sev sev-inaccuracy">Inaccuracy</span></td><td class="pea-step">4 · market only</td><td class="pea-why" style="min-width:150px">Market median $203 × Mon profile 0.83.</td></tr>
+<tr class="row-inaccuracy"><td>Twelfth &amp; Home</td><td>Tue 12/29/26</td><td>23</td><td class="pea-was">$347</td><td class="pea-band">$170</td><td class="pea-band">$221</td><td class="pea-pct">+57%</td><td><span class="sev sev-inaccuracy">Inaccuracy</span></td><td class="pea-step">4 · market only</td><td class="pea-why" style="min-width:150px">Market median $203 × Tue profile 0.84.</td></tr>
+            
+          </tbody>
+        </table>
+      </div>
+      <div class="callout urgent"><div class="c-title">Shared causes</div>Twelfth &amp; Home has 31 over-ceiling nights in May and 18 in April, all market-only evidence against a $203 median: one base and seasonal setting, not 49 decisions. Border Point has 17 in May, led by the midweek before Memorial Day at $646-$671, and 11 in March. Havilah has 7 in January measured against pre-WEKYN prices.</div>
+      
+
+      <div class="sub-head">Underpriced — below the floor</div>
+      <div class="tbl-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:14%">Listing</th>
+              <th style="width:9%">Date</th>
+              <th style="width:5%">Days out</th>
+              <th style="width:7%">Was</th>
+              <th style="width:7%">Floor</th>
+              <th style="width:7%">Ceiling</th>
+              <th style="width:6%">Outside</th>
+              <th style="width:9%">Severity</th>
+              <th style="width:11%">Evidence</th>
+              <th>Why</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="row-inaccuracy"><td>Loon Cabin</td><td>Wed 12/9/26</td><td>3</td><td class="pea-was">$143</td><td class="pea-band">$370</td><td class="pea-band">$481</td><td class="pea-pct">-61%</td><td><span class="sev sev-inaccuracy">Inaccuracy</span></td><td class="pea-step">4 · market only</td><td class="pea-why" style="min-width:150px">Market median $392 × Wed profile 0.94.</td></tr>
+<tr class="row-inaccuracy"><td>Butterfield Retreat</td><td>Fri 12/11/26</td><td>5</td><td class="pea-was">$250</td><td class="pea-band">$542</td><td class="pea-band">$596</td><td class="pea-pct">-54%</td><td><span class="sev sev-inaccuracy">Inaccuracy</span></td><td class="pea-step">4 · market only</td><td class="pea-why" style="min-width:150px">Market median $504 × Fri profile 1.20. Floor relaxed 10% ,  market measured weaker than last year.</td></tr>
+<tr class="row-inaccuracy"><td>Butterfield Retreat</td><td>Sat 12/12/26</td><td>6</td><td class="pea-was">$250</td><td class="pea-band">$537</td><td class="pea-band">$591</td><td class="pea-pct">-53%</td><td><span class="sev sev-inaccuracy">Inaccuracy</span></td><td class="pea-step">4 · market only</td><td class="pea-why" style="min-width:150px">Market median $504 × Sat profile 1.18. Floor relaxed 10% ,  market measured weaker than last year.</td></tr>
+<tr class="row-inaccuracy"><td>Loon Cabin</td><td>Mon 12/7/26</td><td>1</td><td class="pea-was">$163</td><td class="pea-band">$350</td><td class="pea-band">$455</td><td class="pea-pct">-53%</td><td><span class="sev sev-inaccuracy">Inaccuracy</span></td><td class="pea-step">4 · market only</td><td class="pea-why" style="min-width:150px">Market median $392 × Mon profile 0.89.</td></tr>
+<tr class="row-inaccuracy"><td>Loon Cabin</td><td>Tue 12/8/26</td><td>2</td><td class="pea-was">$171</td><td class="pea-band">$356</td><td class="pea-band">$463</td><td class="pea-pct">-52%</td><td><span class="sev sev-inaccuracy">Inaccuracy</span></td><td class="pea-step">4 · market only</td><td class="pea-why" style="min-width:150px">Market median $392 × Tue profile 0.91.</td></tr>
+<tr class="row-inaccuracy"><td>Butterfield Retreat</td><td>Fri 2/5/27</td><td>61</td><td class="pea-was">$336</td><td class="pea-band">$686</td><td class="pea-band">$754</td><td class="pea-pct">-51%</td><td><span class="sev sev-inaccuracy">Inaccuracy</span></td><td class="pea-step">3 · sibling homes</td><td class="pea-why" style="min-width:150px">Size-adjusted median of 2 siblings (Rustic Ridge Lodge, Border Point Lodge) on 2026-02-06. Floor relaxed 10% ,  market measured weaker than last year.</td></tr>
+<tr class="row-inaccuracy"><td>Loon Cabin</td><td>Tue 12/15/26</td><td>9</td><td class="pea-was">$178</td><td class="pea-band">$356</td><td class="pea-band">$463</td><td class="pea-pct">-50%</td><td><span class="sev sev-inaccuracy">Inaccuracy</span></td><td class="pea-step">4 · market only</td><td class="pea-why" style="min-width:150px">Market median $392 × Tue profile 0.91.</td></tr>
+<tr class="row-blunder"><td>Golden Wings</td><td>Mon 1/18/27</td><td>43</td><td class="pea-was">$172</td><td class="pea-band">$340</td><td class="pea-band">$442</td><td class="pea-pct">-49%</td><td><span class="sev sev-blunder">Blunder</span></td><td class="pea-step">1 · same date LY</td><td class="pea-why" style="min-width:150px">Booked 2026-01-19 at $340/night (1-night stay, $340 rent).</td></tr>
+<tr class="row-inaccuracy"><td>Butterfield Retreat</td><td>Thu 2/4/27</td><td>60</td><td class="pea-was">$309</td><td class="pea-band">$600</td><td class="pea-band">$660</td><td class="pea-pct">-49%</td><td><span class="sev sev-inaccuracy">Inaccuracy</span></td><td class="pea-step">3 · sibling homes</td><td class="pea-why" style="min-width:150px">Size-adjusted median of 2 siblings (Rustic Ridge Lodge, Border Point Lodge) on 2026-02-05. Floor relaxed 10% ,  market measured weaker than last year.</td></tr>
+<tr class="row-inaccuracy"><td>Havilah House</td><td>Sun 12/13/26</td><td>7</td><td class="pea-was">$296</td><td class="pea-band">$528</td><td class="pea-band">$634</td><td class="pea-pct">-44%</td><td><span class="sev sev-inaccuracy">Inaccuracy</span></td><td class="pea-step">4 · market only</td><td class="pea-why" style="min-width:150px">Market median $543 × Sun profile 0.97.</td></tr>
+            
+          </tbody>
+        </table>
+      </div>
+      <div class="callout urgent"><div class="c-title">Shared causes</div>Loon Cabin (16 to 31 nights in every month, Dec to May) and Butterfield (19 to 30 a month) are flagged against comp medians of $392 and $504 from larger sets. That is one positioning question per home, not hundreds of dates, and all of it is capped at Inaccuracy. Rustic Ridge has 12 under-floor nights in December and Border Point 9, measured against real sales last year.</div>
+
+      <div class="callout note">
+        <div class="c-title">Scope</div>
+        7 listings audited · 1,169 unbooked nights examined · 605 flags (145 over the ceiling, 460 under the floor) · 32 Blunders, 45 Mistakes, 528 Inaccuracies · by evidence: step 1 81, step 2 56, step 3 62, step 4 406 · 0 dates skipped for want of evidence · skipped for having no PriceLabs price: Pinewood Lake Retreat, Anderson Court · Full ranked list: /Users/evanduplessis/WORK/WEKYN STAYS/Revenue Management/revenue-manager-data/sessions/pricing-error-audit-20261206.xlsx
+        
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="sec-head flag">
+        <div class="sec-mark">→</div>
+        <div class="sec-title"><h2>Recommended Actions</h2><span class="pill pill-flag">12</span></div>
+      </div>
+      <div class="action urgent"><div class="a-id">R59</div><div class="a-body"><div class="a-title">Loon Cabin: reprice Dec 16-30 after the Christmas cancellation</div><div class="a-detail">15 open nights asking $4,613 still carry +30% to +50% premiums from when the week was sold. Pull Dec 16-22 to the algorithm, keep Dec 23-26 at +15%, and hold the 2-night minimum. This is a big swing (more than 20% on several nights) and every move is toward the algorithm.</div><div class="a-tags"><span class="tag tag-impact-high">High Impact</span><span class="tag tag-api">API, say &quot;apply R59&quot;</span><span class="tag tag-when">Today</span></div></div></div>
+<div class="action urgent"><div class="a-id">R60</div><div class="a-body"><div class="a-title">Rustic Ridge: open up the holiday week, Dec 23-Jan 2</div><div class="a-detail">11 open nights asking $4,046 at 15-28% over the algorithm with a 3-night minimum, 17 days out, zero December bookings. Bring non-holiday nights to the algorithm, keep +10% only on Dec 24-26 and Dec 31, and drop the minimum to 2 nights.</div><div class="a-tags"><span class="tag tag-impact-high">High Impact</span><span class="tag tag-api">API, say &quot;apply R60&quot;</span><span class="tag tag-when">Today</span></div></div></div>
+<div class="action hot"><div class="a-id">R56</div><div class="a-body"><div class="a-title">Twelfth &amp; Home: return to launch pricing</div><div class="a-detail">Open nights are 16% over the algorithm in December and 29% over in January while occupancy is 12% against a 43% market. Take the base from $272 to the $252 PriceLabs recommends and keep asks at or under the $203 comp median until the home has 5-10 stays and reviews.</div><div class="a-tags"><span class="tag tag-impact-high">High Impact</span><span class="tag tag-ui">UI, Neil</span><span class="tag tag-when">This week</span></div></div></div>
+<div class="action hot"><div class="a-id">R61</div><div class="a-body"><div class="a-title">Butterfield: pull Dec 13-22 to the algorithm and sell Christmas week</div><div class="a-detail">Dec 13-17 sit 35% over the algorithm with nothing booked in December. Christmas week Dec 23-30 is 8 open nights asking $3,022 against a $360 first-page median on Airbnb.</div><div class="a-tags"><span class="tag tag-impact-high">High Impact</span><span class="tag tag-api">API, say &quot;apply R61&quot;</span><span class="tag tag-when">This week</span></div></div></div>
+<div class="action hot"><div class="a-id">R62</div><div class="a-body"><div class="a-title">Border Point: fill Dec 11-12 and reset January-February weekends</div><div class="a-detail">Dec 11-12 reopened after a Vrbo cancellation and are 5 days out. Border Point holds 9 nights for the next 90 days against 22 at this point last year. Trim open Jan-Feb weekends 10-15% and return winter Fridays to a 2-night minimum (R31). This replaces R27, whose window has passed, and reopens the R58 hold.</div><div class="a-tags"><span class="tag tag-impact-high">High Impact</span><span class="tag tag-ui">UI, Neil</span><span class="tag tag-when">This week</span></div></div></div>
+<div class="action "><div class="a-id">R26</div><div class="a-body"><div class="a-title">Golden Wings: 3-night minimum down to 2 on winter non-holiday nights</div><div class="a-detail">54 of 61 open nights carry 3 nights against our Memphis rule of 2. January is at 43% of plan and February at 18%. Covers R52. Judge it on RevPAR.</div><div class="a-tags"><span class="tag tag-impact-high">High Impact</span><span class="tag tag-ui">UI, Neil</span><span class="tag tag-when">This week</span></div></div></div>
+<div class="action "><div class="a-id">R9</div><div class="a-body"><div class="a-title">Turn on last-minute discounting</div><div class="a-detail">Still 0% on all seven homes. PriceLabs now recommends 15-19% in Crosslake over the last 20-29 days and up to 40% in Memphis and Minneapolis. Start at about two-thirds of each recommendation.</div><div class="a-tags"><span class="tag tag-impact-high">High Impact</span><span class="tag tag-ui">UI, Neil</span><span class="tag tag-when">This week</span></div></div></div>
+<div class="action "><div class="a-id">R18</div><div class="a-body"><div class="a-title">Confirm Butterfield's New Year owner block with Grant &amp; Colleen</div><div class="a-detail">Dec 31-Jan 2 is the highest-value winter date and it is 25 days out. If they are not using it, it can still sell.</div><div class="a-tags"><span class="tag tag-impact-med">Med Impact</span><span class="tag tag-ui">UI, Evan</span><span class="tag tag-when">This week</span></div></div></div>
+<div class="action "><div class="a-id">R39 · R41</div><div class="a-body"><div class="a-title">Confirm the hot tubs and sauna are live</div><div class="a-detail">Butterfield's hot tub was due about Nov 14 and Rustic Ridge's hot tub and sauna by the end of November. Once Evan confirms each is working and photographed, Kay runs the Upgrades checklist and Neil reviews winter pricing two weeks later.</div><div class="a-tags"><span class="tag tag-impact-high">High Impact</span><span class="tag tag-ui">UI, Evan and Kay</span><span class="tag tag-when">This week</span></div></div></div>
+<div class="action "><div class="a-id">R14</div><div class="a-body"><div class="a-title">Add notes for three undocumented ladder changes</div><div class="a-detail">Rustic Ridge max $1,500 to $1,590, Loon Cabin minimum $170 to $135, Havilah max $1,960 to $2,300. Who changed each, and why?</div><div class="a-tags"><span class="tag tag-impact-low">Low Impact</span><span class="tag tag-ui">UI, Neil</span><span class="tag tag-when">This week</span></div></div></div>
+<div class="action "><div class="a-id">R23</div><div class="a-body"><div class="a-title">Decide on Anderson Court and Pinewood Lake Retreat</div><div class="a-detail">Both are listed in PriceLabs with no ladder, push off and zero bookings. Onboard them or take them off the roster.</div><div class="a-tags"><span class="tag tag-impact-med">Med Impact</span><span class="tag tag-ui">UI, Evan</span><span class="tag tag-when">This month</span></div></div></div>
+<div class="action "><div class="a-id">R16 · R30 · R48</div><div class="a-body"><div class="a-title">Close three finished items</div><div class="a-detail">R16: Rustic Ridge's Airbnb click-through is 28.3% vs 18.5% for similar homes. R30: Twelfth &amp; Home is live with three stays. R48: Havilah is selling again. Say "skip" on any you want kept open.</div><div class="a-tags"><span class="tag tag-impact-low">Low Impact</span><span class="tag tag-ui">Housekeeping</span><span class="tag tag-when">Now</span></div></div></div>
+      
+      <div class="callout gold">
+        <div class="c-title">One-word approvals</div>
+        <b>apply R1</b> (or "apply all"): Claude executes it, logs it, and hands you the paste-ready PriceLabs note · <b>skip R2</b>: drop it this cycle · <b>hold R3 until [date]</b>: it comes back on that date.
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="sec-head pass">
+        <div class="sec-mark">✓</div>
+        <div class="sec-title"><h2>What's Working</h2><span class="pill pill-pass">Wins</span></div>
+      </div>
+      <ul class="wins">
+        <li><b>Havilah House is back.</b> A 9-night Christmas stay at $593 a night puts December at 171% of plan, and forward rent is more than double last year's ($5,337 vs $2,556).</li>
+<li><b>Twelfth &amp; Home booked its first three stays</b> within a week of opening: 9 nights and $2,930 of rent.</li>
+<li><b>Golden Wings</b> is 73% booked for the next 30 days against 63% last year, RevPAR up 18.1%, and December is at 224% of plan. Three cancellations were replaced by one 13-night stay.</li>
+<li><b>The next 30 days</b> are ahead of last year on nights (+21.1%), rent (+33.9%) and RevPAR ($90 vs $65).</li>
+<li><b>Rustic Ridge's Airbnb click-through recovered</b> from 2.45% in October to 28.3%, well above the 18.5% similar homes get.</li>
+<li><b>Butterfield</b> picked up Jan 8-10 today and ranks #5 of 320 in its Airbnb market.</li>
+<li><b>Neil's notes are current.</b> Five listings carry a dated Dec 2 or Nov 30 note explaining what changed and why, including Havilah's base move and the summer midweek overrides.</li>
+<li><b>Year to date (PriceLabs):</b> Border Point $123,573 vs $109,740, Rustic Ridge $82,732 vs $55,871, Golden Wings $66,180 vs $55,118, Havilah $46,895 vs $41,510.</li>
+        
+      </ul>
+    </div>
+
+  </div>
+
+  <div class="foot">
+    <span class="fm">WEKYN Stays Revenue Desk</span>
+    <span>WEKYN Portfolio · December 6, 2026 · PriceLabs · OwnerRez · RankBreeze</span>
+  </div>
+
+</div>
+</body>
+</html>
