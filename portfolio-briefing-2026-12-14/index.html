@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WEKYN Portfolio — Weekly Portfolio Revenue Briefing — December 14, 2026</title>
+<style>
+  /* ═══ WEKYN STAYS report system — forest-green comp-report standard ═══
+     Fill every TOKEN placeholder. Keep this CSS and page structure intact — content
+     goes into the injection points marked with INJECT comments. */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --forest:      #1f3c34;   /* deep forest — headers, primary */
+    --forest-deep: #23312c;   /* darkest ink-green */
+    --sage:        #4b7c6b;   /* sage accent */
+    --sage-pale:   #eef3ef;   /* pale sage wash */
+    --sage-mist:   #cfe0d8;   /* sage border */
+    --green:       #2e7d4f;   /* pass / positive */
+    --gold:        #8a6d1f;   /* WEKYN gold — highlights */
+    --gold-pale:   #fdf8ec;   /* cream gold wash */
+    --gold-soft:   #ecdfc0;   /* gold border */
+    --clay:        #b5583f;   /* terracotta — flags / urgent */
+    --clay-pale:   #f9ede9;   /* clay wash */
+    --stone:       #8a8577;   /* warm gray — secondary text */
+    --mist:        #6b7a72;   /* green-gray — captions */
+    --cream:       #f7f5f0;   /* page */
+    --linen:       #efece3;   /* panel */
+    --sand:        #e6e1d5;   /* rules / borders */
+    --paper:       #fffdf9;   /* card surface */
+  }
+
+  body {
+    font-family: 'Avenir Next', 'Segoe UI', -apple-system, sans-serif;
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--forest-deep);
+    background: var(--cream);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .report {
+    max-width: 940px;
+    margin: 0 auto;
+    background: var(--paper);
+    box-shadow: 0 6px 36px rgba(31, 60, 52, 0.16);
+  }
+
+  /* ─── Header ─── */
+  .hero {
+    background: linear-gradient(135deg, var(--forest) 0%, var(--forest-deep) 100%);
+    color: #fff;
+    padding: 42px 46px 30px;
+  }
+  .hero-logo { display: block; height: 72px; width: auto; margin-bottom: 18px; }
+  .wordmark {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold-soft);
+    margin-bottom: 14px;
+  }
+  .wordmark span { color: #fff; opacity: 0.55; letter-spacing: 2px; font-weight: 500; }
+  .hero h1 {
+    font-size: 38px;
+    font-weight: 700;
+    line-height: 1.08;
+    letter-spacing: -0.5px;
+    margin-bottom: 6px;
+  }
+  .hero .market {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--sage-mist);
+    letter-spacing: 0.4px;
+  }
+  .hero-rule { height: 1px; background: rgba(255,255,255,0.16); margin: 22px 0 18px; }
+  .meta { display: flex; flex-wrap: wrap; }
+  .meta div {
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.55);
+    padding-right: 26px;
+    margin-right: 26px;
+    border-right: 1px solid rgba(255,255,255,0.15);
+  }
+  .meta div:last-child { border-right: none; margin-right: 0; padding-right: 0; }
+  .meta b {
+    display: block;
+    font-size: 15px;
+    font-weight: 700;
+    color: #fff;
+    text-transform: none;
+    letter-spacing: 0;
+    margin-top: 3px;
+  }
+  .meta b.gold { color: #d9bd6a; }
+
+  /* ─── Score band ─── */
+  .score-band {
+    background: var(--gold);
+    color: #fff;
+    padding: 12px 46px;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    flex-wrap: wrap;
+  }
+  .score-band .label { font-size: 11px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; opacity: 0.85; }
+  .score-band .num { font-size: 24px; font-weight: 800; letter-spacing: -0.5px; }
+  .score-band .desc { font-size: 12.5px; font-weight: 500; flex: 1; opacity: 0.95; }
+
+  /* ─── Opportunity banner ─── */
+  .opportunity {
+    background: var(--sage);
+    color: #fff;
+    padding: 15px 46px;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.45;
+  }
+  .opportunity::before { content: '✦  '; color: var(--gold-soft); }
+
+  /* ─── Body ─── */
+  .body { padding: 34px 46px 50px; }
+
+  /* KPI cards */
+  .kpis {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(138px, 1fr));
+    gap: 10px;
+    margin-bottom: 30px;
+  }
+  .kpi {
+    background: var(--forest);
+    border-radius: 6px;
+    padding: 14px 14px 12px;
+    border-bottom: 3px solid var(--sage);
+  }
+  .kpi.gold  { border-bottom-color: #d9bd6a; }
+  .kpi.green { border-bottom-color: #5eae82; }
+  .kpi.clay  { border-bottom-color: var(--clay); }
+  .kpi .k-label { font-size: 9px; font-weight: 700; letter-spacing: 1.3px; text-transform: uppercase; color: var(--sage-mist); opacity: 0.8; margin-bottom: 5px; }
+  .kpi .k-value { font-size: 22px; font-weight: 800; color: #fff; letter-spacing: -0.5px; line-height: 1; }
+  .kpi.gold  .k-value { color: #d9bd6a; }
+  .kpi.green .k-value { color: #7fc9a0; }
+  .kpi.clay  .k-value { color: #e5a896; }
+  .kpi .k-sub { font-size: 10px; color: var(--sage-mist); opacity: 0.7; margin-top: 4px; }
+
+  /* Sections */
+  .section { margin-bottom: 36px; }
+  .sec-head {
+    display: flex;
+    align-items: center;
+    border-radius: 5px;
+    overflow: hidden;
+    margin-bottom: 14px;
+  }
+  .sec-mark {
+    width: 40px;
+    align-self: stretch;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 800;
+    color: #fff;
+    background: var(--sage);
+  }
+  .sec-head.pass  .sec-mark { background: var(--green); }
+  .sec-head.watch .sec-mark { background: var(--gold); }
+  .sec-head.flag  .sec-mark { background: var(--clay); }
+  .sec-head.na    .sec-mark { background: var(--stone); }
+  .sec-title {
+    flex: 1;
+    background: var(--forest);
+    color: #fff;
+    padding: 10px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .sec-title h2 { font-size: 13.5px; font-weight: 700; letter-spacing: 0.6px; text-transform: uppercase; }
+  .pill {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 20px;
+    white-space: nowrap;
+  }
+  .pill-pass  { background: var(--green); color: #fff; }
+  .pill-watch { background: var(--gold);  color: #fff; }
+  .pill-flag  { background: var(--clay);  color: #fff; }
+  .pill-na    { background: var(--stone); color: #fff; }
+
+  /* Tables */
+  table { width: 100%; border-collapse: collapse; font-size: 13px; margin-bottom: 10px; }
+  thead th {
+    background: var(--sage-pale);
+    color: var(--forest);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.1px;
+    text-transform: uppercase;
+    text-align: left;
+    padding: 9px 12px;
+    border-bottom: 2px solid var(--sage-mist);
+  }
+  tbody td {
+    padding: 9px 12px;
+    border-bottom: 1px solid var(--sand);
+    vertical-align: top;
+    line-height: 1.45;
+  }
+  tbody tr:nth-child(even) { background: var(--cream); }
+
+  /* Status chips */
+  .st { display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 3px; white-space: nowrap; }
+  .st-pass  { background: #e4f0e8; color: var(--green); }
+  .st-watch { background: var(--gold-pale); color: var(--gold); }
+  .st-flag  { background: var(--clay-pale); color: var(--clay); }
+  .st-na    { background: var(--linen); color: var(--stone); }
+
+  /* ─── Pricing error audit: severity accents ───
+     Accents only — the page stays forest-green. Each chip pairs a tinted ground
+     with a darkened ink of the same hue so contrast clears WCAG AA at 11px, and
+     carries a left bar so severity survives greyscale printing and colour-blind
+     readers. */
+  .sev { display: inline-block; font-size: 10px; font-weight: 800; letter-spacing: 0.6px;
+         text-transform: uppercase; padding: 3px 8px; border-radius: 3px;
+         white-space: nowrap; border-left: 3px solid currentColor; }
+  .sev-blunder    { background: #f7e4df; color: #8c3620; }  /* red    — 30%+ outside */
+  .sev-mistake    { background: #fbeedb; color: #8a5312; }  /* orange — 20–30% */
+  .sev-inaccuracy { background: #f7f0d2; color: #6f5c13; }  /* yellow — 10–20% */
+
+  /* Row tint echoes the severity without shouting over the table. */
+  tbody tr.row-blunder    td { background: #fdf6f4; }
+  tbody tr.row-mistake    td { background: #fdf9f2; }
+  tbody tr.row-inaccuracy td { background: #fbfaf1; }
+
+  /* Band and money cells */
+  .pea-band  { font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--mist); }
+  .pea-was   { font-variant-numeric: tabular-nums; white-space: nowrap; font-weight: 700; }
+  .pea-pct   { font-variant-numeric: tabular-nums; white-space: nowrap; font-weight: 800; }
+  .pea-step  { font-size: 11px; color: var(--mist); white-space: nowrap; }
+  .pea-why   { font-size: 12px; line-height: 1.45; color: #4a5650; min-width: 260px; }
+
+  /* Wide tables scroll inside their own container — the page body never does. */
+  .tbl-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch;
+                border: 1px solid var(--sand); border-radius: 5px; margin-bottom: 10px; }
+  .tbl-scroll table { margin-bottom: 0; min-width: 820px; }
+  .tbl-scroll table thead th:first-child,
+  .tbl-scroll table tbody td:first-child { padding-left: 14px; }
+  .sub-head { font-size: 11px; font-weight: 800; letter-spacing: 1.1px; text-transform: uppercase;
+              color: var(--forest); margin: 18px 0 8px; display: flex; align-items: center; gap: 8px; }
+  .sub-head::before { content: ''; width: 16px; height: 2px; background: var(--sage); }
+
+  /* Callouts */
+  .callout {
+    border-radius: 5px;
+    padding: 13px 16px;
+    margin: 10px 0;
+    font-size: 13px;
+    line-height: 1.55;
+  }
+  .callout.note    { background: var(--sage-pale); border: 1px solid var(--sage-mist); }
+  .callout.gold    { background: var(--gold-pale); border: 1px solid var(--gold-soft); }
+  .callout.urgent  { background: var(--clay-pale); border: 1px solid #e0b7a9; }
+  .callout .c-title { font-weight: 700; font-size: 11px; letter-spacing: 0.8px; text-transform: uppercase; margin-bottom: 4px; }
+  .callout.note   .c-title { color: var(--sage); }
+  .callout.gold   .c-title { color: var(--gold); }
+  .callout.urgent .c-title { color: var(--clay); }
+
+  /* Action list (fix list) */
+  .action {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    background: var(--paper);
+    border: 1px solid var(--sand);
+    border-radius: 5px;
+    padding: 12px 14px;
+    margin-bottom: 6px;
+    font-size: 13px;
+  }
+  .action.hot { background: var(--gold-pale); border-color: var(--gold-soft); }
+  .action.urgent { background: var(--clay-pale); border-color: #e0b7a9; }
+  .a-id {
+    font-size: 11px;
+    font-weight: 800;
+    min-width: 30px;
+    height: 22px;
+    padding: 0 6px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--forest);
+    color: #d9bd6a;
+    margin-top: 1px;
+  }
+  .action.hot .a-id { background: var(--gold); color: #fff; }
+  .action.urgent .a-id { background: var(--clay); color: #fff; }
+  .a-body { flex: 1; }
+  .a-title { font-weight: 700; }
+  .a-detail { color: #4a5650; margin-top: 2px; font-size: 12.5px; }
+  .a-tags { display: flex; gap: 6px; margin-top: 6px; flex-wrap: wrap; }
+  .tag {
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 0.7px;
+    text-transform: uppercase;
+    padding: 2px 7px;
+    border-radius: 3px;
+  }
+  .tag-impact-high { background: var(--clay);  color: #fff; }
+  .tag-impact-med  { background: var(--gold);  color: #fff; }
+  .tag-impact-low  { background: var(--stone); color: #fff; }
+  .tag-api  { background: var(--sage);   color: #fff; }
+  .tag-ui   { background: var(--forest); color: #d9bd6a; }
+  .tag-when { background: var(--linen);  color: var(--mist); }
+
+  /* Wins */
+  .wins { list-style: none; }
+  .wins li {
+    padding: 8px 0 8px 26px;
+    position: relative;
+    border-bottom: 1px solid var(--sand);
+    font-size: 13px;
+  }
+  .wins li::before { content: '✓'; position: absolute; left: 4px; color: var(--green); font-weight: 800; }
+
+  /* Footer */
+  .foot {
+    background: var(--forest);
+    color: var(--sage-mist);
+    font-size: 11px;
+    padding: 16px 46px;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .foot .fm { color: var(--gold-soft); letter-spacing: 2px; text-transform: uppercase; font-weight: 700; font-size: 10px; }
+
+  @media print {
+    body { background: #fff; }
+    .report { box-shadow: none; max-width: 100%; }
+    .section { page-break-inside: avoid; }
+    .hero, thead th, .sec-mark, .sec-title, .kpi, .score-band, .opportunity { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+  @media (max-width: 640px) {
+    .hero, .body, .foot, .score-band, .opportunity { padding-left: 20px; padding-right: 20px; }
+    .hero h1 { font-size: 27px; }
+    .kpis { grid-template-columns: 1fr 1fr; }
+    .meta { flex-direction: column; gap: 10px; }
+    .meta div { border-right: none; }
+  }
+</style>
+</head>
+<body>
+<div class="report">
+
+  <div class="hero">
+    <!-- Logo: leave the LOGO_DATA_URI token as-is while filling; scripts/embed_logo.py swaps it in as the last step. -->
+    <img class="hero-logo" src="data:image/png;base64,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" alt="WEKYN Stays">
+    <div class="wordmark">WEKYN Stays <span>· Where Everyone Knows Your Name</span></div>
+    <h1>WEKYN Portfolio</h1>
+    <div class="market">Weekly Portfolio Revenue Briefing · Crosslake &amp; Brainerd Lakes, MN · Minneapolis, MN · Memphis, TN</div>
+    <div class="hero-rule"></div>
+    <div class="meta">
+      <div>Date <b>December 14, 2026</b></div>
+      <div>Score <b class="gold">7/10</b></div>
+      <div>Status <b>Ahead of last year, January soft</b></div>
+      <div>Actions <b>13</b></div>
+      <div>Data <b>PL/OR/RB</b></div>
+    </div>
+  </div>
+
+  <div class="score-band">
+    <span class="label">Bottom line</span>
+    <span class="num">7/10</span>
+    <span class="desc">Pace is now ahead of last year on nights, rent and RevPAR, and December is on plan. Christmas week is still open on four lake homes and January sits at half of plan.</span>
+  </div>
+
+  <div class="opportunity"><b>About $10,000 of holiday-week rent is still unsold on four lake homes</b>, 9 to 19 days out: Border Point Dec 23-26, Butterfield Dec 23-30, Loon Cabin Dec 23-30 and Rustic Ridge Dec 27-Jan 2. That is the asking total, so read it as a ceiling. Loon and Butterfield are priced well above the algorithm for those nights (R59, R61), and Border Point's 4-night minimum only fits one exact stay (R62).</div>
+
+  <div class="body">
+
+    <div class="kpis">
+      <div class="kpi green"><div class="k-label">Booked rent next 90</div><div class="k-value">$30,230</div><div class="k-sub">vs $25,851 same point last year (+16.9%)</div></div>
+<div class="kpi green"><div class="k-label">Booked nights next 90</div><div class="k-value">84</div><div class="k-sub">vs 74 last year (+13.5%)</div></div>
+<div class="kpi gold"><div class="k-label">RevPAR next 90</div><div class="k-value">$49</div><div class="k-sub">vs $46 last year (+7.3%) · ADR $360 vs $349</div></div>
+<div class="kpi "><div class="k-label">New bookings this week</div><div class="k-value">13</div><div class="k-sub">$15,737 rent · 8 Vrbo, 5 Airbnb, 0 direct</div></div>
+<div class="kpi green"><div class="k-label">December vs plan</div><div class="k-value">101%</div><div class="k-sub">$19,617 on the books vs $19,453 expected</div></div>
+<div class="kpi clay"><div class="k-label">January vs plan</div><div class="k-value">51%</div><div class="k-sub">$8,511 on the books vs $16,606 expected</div></div>
+      <!-- INJECT: repeat this card; color classes: (default sage) | gold | green | clay
+      <div class="kpi green">
+        <div class="k-label">Occ Next 60</div>
+        <div class="k-value">45%</div>
+        <div class="k-sub">vs market 27%</div>
+      </div>
+      -->
+    </div>
+
+    <div class="section">
+      <div class="sec-head pass">
+        <div class="sec-mark">A</div>
+        <div class="sec-title"><h2>Portfolio Pace and Scout Data</h2><span class="pill pill-pass">Pass</span></div>
+      </div>
+      <table>
+        <thead><tr><th style="width:26%">Check</th><th style="width:13%">Status</th><th>Detail</th></tr></thead>
+        <tbody>
+          <tr><td>Pace, next 30 days</td><td><span class="st st-pass">Pass</span></td><td>55 booked nights vs 51 at the same point last year (+7.8%). Rent $20,562 vs $17,816 (+15.4%). ADR $374 vs $349, RevPAR $103 vs $93 (+10.8%).</td></tr><tr><td>Pace, next 60 days</td><td><span class="st st-pass">Pass</span></td><td>70 nights vs 67 (+4.5%). Rent $26,057 vs $23,139 (+12.6%). ADR $372 vs $345, RevPAR $64 vs $63 (+1.6%).</td></tr><tr><td>Pace, next 90 days</td><td><span class="st st-pass">Pass</span></td><td>84 nights vs 74 (+13.5%). Rent $30,230 vs $25,851 (+16.9%). ADR $360 vs $349, RevPAR $49 vs $46 (+7.3%). Last week this window read 12% behind on nights and 5% behind on rent.</td></tr><tr><td>Pace, next 180 days</td><td><span class="st st-pass">Pass</span></td><td>110 nights vs 81 (+35.8%). Rent $41,564 vs $29,461 (+41.1%). ADR $378 vs $364, RevPAR $33 vs $25 (+33.7%).</td></tr><tr><td>Market pace</td><td><span class="st st-na">N/A</span></td><td>Direction only. PriceLabs reads five of our seven comp sets as "significantly better" than last year, Havilah's as slightly better and Butterfield's as slightly worse. It gives no percentage, so we can say we are ahead of last year, not that we are beating the market.</td></tr><tr><td>New-home caveat</td><td><span class="st st-watch">Watch</span></td><td>Twelfth &amp; Home adds 5 nights and $1,455 to the 90-day number with no last-year baseline. Without it: 79 nights vs 74 and $28,775 vs $25,851 (+11.3%). Still ahead.</td></tr><tr><td>Revenue Plan</td><td><span class="st st-watch">Watch</span></td><td>December $19,617 on the books vs $19,453 expected (101%). January $8,511 vs $16,606 (51%). February $4,580 vs $17,335 (26%). Winter books 1 to 4 weeks out here, so February is early; January is the month to work.</td></tr><tr><td>Channel mix</td><td><span class="st st-watch">Watch</span></td><td>26 bookings made since Nov 14: Airbnb 18, Vrbo 8, direct 0. This week's 13: Vrbo 8, Airbnb 5. No direct booking in 30 days.</td></tr><tr><td>Cancellations</td><td><span class="st st-pass">Pass</span></td><td>None since Dec 6. The prior stretch had seven.</td></tr><tr><td>Inventory, next 90 days</td><td><span class="st st-pass">Pass</span></td><td>Booked / open / blocked by home: Border Point 17 / 68 / 5, Golden Wings 36 / 54 / 0, Rustic Ridge 12 / 77 / 1, Butterfield 2 / 85 / 3, Loon 3 / 87 / 0, Havilah 9 / 81 / 0, Twelfth 4 / 86 / 0. Blocks: Border Point Dec 16 (photos) and Dec 27-30 (owner hold), Rustic Ridge Dec 15 (photos), Butterfield Dec 31-Jan 2 (owner).</td></tr>
+        </tbody>
+      </table>
+      <div class="callout note"><div class="c-title">Scout data</div><b>Comp sets (PriceLabs Market Dashboard, pulled Dec 14), p25 / median / p75:</b> Border Point 35 homes $290 / $383 / $476 · Rustic Ridge 28 homes $250 / $288 / $376 · Butterfield 51 homes $393 / $504 / $708 · Havilah 32 homes $407 / $544 / $770 · Golden Wings 134 homes $139 / $163 / $196 · Twelfth 34 homes $166 / $206 / $272 · Loon Cabin now reads against "ABB: 5 Bedrooms", 181 homes $439 / $568 / $783 (last week: the 18-home Loon True Compset, median $392; see R63). Airbnb first-page medians from RankBreeze: Butterfield $376, Loon $292. Last year is cut at Dec 15, 2025, the same lead time we are at today, rent only. <b>Scope:</b> seven priced homes. Anderson Court and Pinewood Lake Retreat have no price ladder and are named only (R23).</div>
+    </div>
+
+<div class="section">
+      <div class="sec-head watch">
+        <div class="sec-mark">B</div>
+        <div class="sec-title"><h2>Border Point Lodge</h2><span class="pill pill-watch">Watch</span></div>
+      </div>
+      <table>
+        <thead><tr><th style="width:26%">Check</th><th style="width:13%">Status</th><th>Detail</th></tr></thead>
+        <tbody>
+          <tr><td>PriceLabs health</td><td><span class="st st-pass">Pass</span></td><td>Blue, outperforming. Occupancy next 15 days 53% vs market 17%.</td></tr><tr><td>New bookings</td><td><span class="st st-pass">Pass</span></td><td>Three this week for $3,997 rent: Jan 8-10 (Airbnb, $498 a night), Jan 21-25 (Vrbo, $380), Feb 5-9 (Vrbo, $370). All landed after Neil's Dec 9 overrides.</td></tr><tr><td>Pace vs last year</td><td><span class="st st-watch">Watch</span></td><td>Next 30: 10 nights vs 13, rent $5,099 vs $6,364 (-19.9%), ADR $510 vs $490, RevPAR $204 vs $227 (-10.3%). Next 90: 18 vs 19 nights, rent $8,100 vs $9,418 (-14.0%), ADR $450 vs $496, RevPAR $95 vs $107 (-11.0%). The gap closed a lot from last week (9 vs 22 nights).</td></tr><tr><td>Christmas, Dec 23-26</td><td><span class="st st-flag">Flag</span></td><td>Four open nights at $356 to $544 with a 4-night minimum, 9 days out. They sit between a booking and the Dec 27-30 owner hold, so only one exact 4-night stay can fit. Dec 24-26 are 13% to 19% above the algorithm (R62).</td></tr><tr><td>Price vs algorithm</td><td><span class="st st-pass">Pass</span></td><td>Open January nights average $367 vs $414 algorithm (-11%), February $391 vs $409 (-5%). MLK weekend Jan 14-16 sits at $500 to $508 on Neil's premium.</td></tr><tr><td>Revenue Plan</td><td><span class="st st-watch">Watch</span></td><td>December $3,275 vs $6,098 expected (54%, under the conservative line). January $3,986 vs $5,684 (70%). February $1,481 vs $6,350 (23%).</td></tr><tr><td>Min stay</td><td><span class="st st-watch">Watch</span></td><td>Five of nine open Fridays in the next 90 days carry a 3-night minimum. Our own data says winter Fridays should be 2 (R31).</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+<div class="section">
+      <div class="sec-head pass">
+        <div class="sec-mark">C</div>
+        <div class="sec-title"><h2>Rustic Ridge Lodge</h2><span class="pill pill-pass">Pass</span></div>
+      </div>
+      <table>
+        <thead><tr><th style="width:26%">Check</th><th style="width:13%">Status</th><th>Detail</th></tr></thead>
+        <tbody>
+          <tr><td>PriceLabs health</td><td><span class="st st-pass">Pass</span></td><td>Blue, up from Yellow last week. Occupancy next 15 days 53% vs market 16%.</td></tr><tr><td>New bookings</td><td><span class="st st-pass">Pass</span></td><td>Three this week for $5,977 rent: Christmas week Dec 21-27 (Vrbo, 6 nights, $284 a night), Feb 12-15 (Airbnb, $462), Jun 6-10 (Vrbo, $722).</td></tr><tr><td>Pace vs last year</td><td><span class="st st-pass">Pass</span></td><td>Next 30: 6 nights vs 3, rent $1,704 vs $1,444 (+18.0%), RevPAR $61 vs $48 (+26.5%). ADR is $284 vs $481, so this is rate traded for nights, and RevPAR says it worked. Next 90: 12 vs 6 nights, rent $4,603 vs $2,813 (+63.6%), ADR $384 vs $469, RevPAR $52 vs $32.</td></tr><tr><td>New Year, Dec 27-Jan 2</td><td><span class="st st-watch">Watch</span></td><td>Seven open nights, 13 to 19 days out, 3-night minimum through Dec 31. Dec 29-Jan 2 are priced $352 to $411, 12% to 18% above the algorithm (R60).</td></tr><tr><td>Revenue Plan</td><td><span class="st st-pass">Pass</span></td><td>December $1,704 vs $1,444 expected (118%). January $1,513 vs $1,513 (100%). February $1,386 vs $2,180 (64%).</td></tr><tr><td>Spring Saturdays</td><td><span class="st st-watch">Watch</span></td><td>The audit reads five March and April Saturdays ($342 to $389) as 32% to 40% under last year's comparable Saturdays ($570). That floor rests on three nights, and the algorithm agrees with our price, so this is a look, not a change.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+<div class="section">
+      <div class="sec-head flag">
+        <div class="sec-mark">D</div>
+        <div class="sec-title"><h2>Butterfield Retreat</h2><span class="pill pill-flag">Flag</span></div>
+      </div>
+      <table>
+        <thead><tr><th style="width:26%">Check</th><th style="width:13%">Status</th><th>Detail</th></tr></thead>
+        <tbody>
+          <tr><td>PriceLabs health</td><td><span class="st st-flag">Flag</span></td><td>Red. December occupancy 5% vs market 19%. Two booked nights in the next 90 (Jan 8-9).</td></tr><tr><td>Pace vs last year</td><td><span class="st st-na">N/A</span></td><td>Next 90: 2 nights and $737 rent. No last-year position to compare, the home was not ours then.</td></tr><tr><td>Christmas, Dec 23-30</td><td><span class="st st-flag">Flag</span></td><td>Eight open nights at $322 to $410, 9 days out. Dec 23-28 run 14% to 28% above the algorithm ($283 to $337). The Dec 31-Jan 2 owner hold caps the far end (R61, R18).</td></tr><tr><td>This week, Dec 15-22</td><td><span class="st st-watch">Watch</span></td><td>All eight nights open at $222 to $294, 8% to 24% above the algorithm. December here books 1 to 3 days before the stay, so there is still a late window.</td></tr><tr><td>Airbnb funnel</td><td><span class="st st-watch">Watch</span></td><td>Rank #1 of 320. Click-through 15.7% vs 12.1% for similar homes. Booking rate 6.7% vs 27.3%. Guests find it and click, then do not book. That points at price, total cost or minimum stay, not visibility. First-page comp median is $376. Airbnb only; the one stay on the books came through Airbnb.</td></tr><tr><td>Revenue Plan</td><td><span class="st st-flag">Flag</span></td><td>December $0 vs $1,973 expected. January $737 vs $1,499 (49%). February $0 vs $1,477.</td></tr><tr><td>Min stay</td><td><span class="st st-pass">Pass</span></td><td>1 to 2 nights through February. Rule here is borrowed from the Crosslake pattern (only 16 stays of our own).</td></tr>
+        </tbody>
+      </table>
+      <div class="callout note"><div class="c-title">From the PriceLabs notes</div>Neil moved the cancellation policy from limited to moderate on Dec 12 to test Airbnb ranking, and added a +15% MLK premium on Jan 14-16. Rank is already #1, so the test to watch is booking rate, not position.</div>
+    </div>
+
+<div class="section">
+      <div class="sec-head flag">
+        <div class="sec-mark">E</div>
+        <div class="sec-title"><h2>Loon Cabin</h2><span class="pill pill-flag">Flag</span></div>
+      </div>
+      <table>
+        <thead><tr><th style="width:26%">Check</th><th style="width:13%">Status</th><th>Detail</th></tr></thead>
+        <tbody>
+          <tr><td>PriceLabs health</td><td><span class="st st-flag">Flag</span></td><td>Red, down from Yellow. Last booking was made Oct 19. Zero pickup in 30 days.</td></tr><tr><td>Pace vs last year</td><td><span class="st st-flag">Flag</span></td><td>Next 90: 3 nights vs 11, rent $1,300 vs $4,034 (-67.8%), ADR $433 vs $367, RevPAR $15 vs $115. ADR is up and RevPAR is down 87%. That is the pattern to catch.</td></tr><tr><td>Price vs algorithm</td><td><span class="st st-flag">Flag</span></td><td>Open December nights average $276 vs $193 algorithm (+43%). January +14%, February +15%. Dec 16-22 sit at $224 to $250 against $151 to $167.</td></tr><tr><td>Christmas, Dec 23-30</td><td><span class="st st-flag">Flag</span></td><td>Eight open nights at $265 to $340, 9 days out. Algorithm $183 to $295. Dec 24-28 are 53% to 63% above it (R59).</td></tr><tr><td>Comp set</td><td><span class="st st-flag">Flag</span></td><td>The neighborhood source now reads "ABB: 5 Bedrooms" (181 homes, median $568). Last week it was the 18-home Loon True Compset (median $392). Against the big set Loon looks bottom-of-market, which is how the Dec 12 note describes it. Against its true set, and against the Airbnb first page ($292 median), it is priced at or above market (R63).</td></tr><tr><td>Airbnb funnel</td><td><span class="st st-flag">Flag</span></td><td>Rank #3 of 320 with 1,310 first-page impressions vs 1,042 for similar homes. Click-through 9.1% vs 10.0%. Booking rate 0% in November, December and January. PriceLabs shows the same nights open, so this is a real leak and not bookings landing on another channel.</td></tr><tr><td>Revenue Plan</td><td><span class="st st-flag">Flag</span></td><td>December $433 vs $2,268 expected (19%). January $867 vs $867 (100%, the New Year direct booking). February $0 vs $704.</td></tr>
+        </tbody>
+      </table>
+      <div class="callout urgent"><div class="c-title">Two signals that disagree</div>The audit also flags Dec 17-23 as under last year's rate. Last year those nights were one 11-night stay at $367 a night. One long stay is not a price the market repeats nine days out, and a month with zero pickup is the stronger signal. Rule here is borrowed (18 stays of our own).</div>
+    </div>
+
+<div class="section">
+      <div class="sec-head watch">
+        <div class="sec-mark">F</div>
+        <div class="sec-title"><h2>Havilah House</h2><span class="pill pill-watch">Watch</span></div>
+      </div>
+      <table>
+        <thead><tr><th style="width:26%">Check</th><th style="width:13%">Status</th><th>Detail</th></tr></thead>
+        <tbody>
+          <tr><td>PriceLabs health</td><td><span class="st st-pass">Pass</span></td><td>Green. December occupancy 47% vs market 22%.</td></tr><tr><td>Pace vs last year</td><td><span class="st st-pass">Pass</span></td><td>Next 30: 9 nights vs 8, rent $5,337 vs $2,291 (+133%), ADR $593 vs $286, RevPAR $178 vs $79. Next 90: 9 vs 10 nights, rent $5,337 vs $3,469 (+53.9%), RevPAR $59 vs $40.</td></tr><tr><td>January and February</td><td><span class="st st-watch">Watch</span></td><td>Nothing on the books after the Christmas stay checks out Jan 1. Market January occupancy is 9%. No pickup in the last 7 days.</td></tr><tr><td>New Year tail, Jan 1-2</td><td><span class="st st-watch">Watch</span></td><td>Two open nights at $660 and $652, 15% above the algorithm ($566, $573), 18 days out. Last year Jan 1 booked at $324 a night (R64).</td></tr><tr><td>March weekends</td><td><span class="st st-watch">Watch</span></td><td>Mar 11-13 are priced $409 to $497. The house booked those three nights last March for $1,995 ($592 to $705 a night). That is 29% to 32% under a rate it has already earned, 87 days out (R65).</td></tr><tr><td>Revenue Plan</td><td><span class="st st-pass">Pass</span></td><td>December $5,337 vs $3,115 expected (171%). January $0 vs $1,539. February $0 vs $1,255.</td></tr><tr><td>Min stay</td><td><span class="st st-pass">Pass</span></td><td>2 nights in January, 3 on February weekends. Reads on its own 60 stays.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+<div class="section">
+      <div class="sec-head pass">
+        <div class="sec-mark">G</div>
+        <div class="sec-title"><h2>Golden Wings (Memphis)</h2><span class="pill pill-pass">Pass</span></div>
+      </div>
+      <table>
+        <thead><tr><th style="width:26%">Check</th><th style="width:13%">Status</th><th>Detail</th></tr></thead>
+        <tbody>
+          <tr><td>PriceLabs health</td><td><span class="st st-pass">Pass</span></td><td>Blue. Sold out for the next 19 nights, through Jan 2. Market occupancy next 15 days 62%.</td></tr><tr><td>New bookings</td><td><span class="st st-pass">Pass</span></td><td>Five this week for $3,163 rent, including Dec 27-30 (Vrbo, $273 a night), Feb 11-16 (Airbnb) and Mar 4-7 (Airbnb, $320).</td></tr><tr><td>Pace vs last year</td><td><span class="st st-pass">Pass</span></td><td>Next 30: 20 nights vs 16, rent $4,929 vs $3,684 (+33.8%), ADR $246 vs $230, RevPAR $164 vs $123. Next 90: 35 vs 28 nights, rent $8,697 vs $6,118 (+42.2%), ADR $248 vs $218, RevPAR $97 vs $68. Rate and volume both up.</td></tr><tr><td>January</td><td><span class="st st-watch">Watch</span></td><td>Jan 3-21 is 19 open nights. Memphis books 0 to 7 days out in January, so this is early. Jan 12 onward carries a 3-night minimum (R26).</td></tr><tr><td>Jan 18 price</td><td><span class="st st-watch">Watch</span></td><td>MLK Monday is $340 against a $182 algorithm, with $200 to $216 on the weekend nights before it. Worth a look to see if that is intended.</td></tr><tr><td>Revenue Plan</td><td><span class="st st-pass">Pass</span></td><td>December $6,688 vs $2,804 expected (239%). January $1,408 vs $4,132 (34%). February $1,713 vs $3,923 (44%).</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+<div class="section">
+      <div class="sec-head watch">
+        <div class="sec-mark">H</div>
+        <div class="sec-title"><h2>Twelfth &amp; Home (Minneapolis)</h2><span class="pill pill-watch">Watch</span></div>
+      </div>
+      <table>
+        <thead><tr><th style="width:26%">Check</th><th style="width:13%">Status</th><th>Detail</th></tr></thead>
+        <tbody>
+          <tr><td>PriceLabs health</td><td><span class="st st-flag">Flag</span></td><td>Red. Occupancy next 60 days 10% vs market 26%.</td></tr><tr><td>First stays</td><td><span class="st st-pass">Pass</span></td><td>First guest stayed Dec 9-16 (Vrbo, 7 nights, $145 a night). Christmas Dec 24-27 is booked at $388, and Mar 18-23 booked this week at $317.</td></tr><tr><td>Revenue Plan</td><td><span class="st st-pass">Pass</span></td><td>December $2,180 vs $1,751 expected (124%). January $0 vs $1,372. February $0 vs $1,446.</td></tr><tr><td>Price vs algorithm</td><td><span class="st st-flag">Flag</span></td><td>All 59 open nights in January and February are above the algorithm: January averages $236 vs $183 (+29%), February $245 vs $198 (+23%). Weeknights sit at $163 to $206 against $131 to $160. Comp median is $206, p25 $166 (R56).</td></tr><tr><td>Base price</td><td><span class="st st-watch">Watch</span></td><td>Base reads $262. It was $272 last week and the last note (Nov 30) says $272. PriceLabs recommends $252. No note for the change (R14).</td></tr><tr><td>Min stay</td><td><span class="st st-watch">Watch</span></td><td>Nine of twelve open Fridays in the next 90 days carry a 3-night minimum. No stay history yet, so there is no measured rule to hold it to.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <!-- INJECT: repeat this section block for each report section.
+         sec-head classes: pass | watch | flag | na  ·  pill classes: pill-pass | pill-watch | pill-flag | pill-na
+         Status chips in rows: st-pass | st-watch | st-flag | st-na
+         Callout classes: note | gold | urgent
+    <div class="section">
+      <div class="sec-head pass">
+        <div class="sec-mark">A</div>
+        <div class="sec-title"><h2>Section Title</h2><span class="pill pill-pass">Pass</span></div>
+      </div>
+      <table>
+        <thead><tr><th style="width:26%">Check</th><th style="width:13%">Status</th><th>Detail</th></tr></thead>
+        <tbody>
+          <tr><td>Check name</td><td><span class="st st-pass">Pass</span></td><td>Evidence-backed detail with the live numbers.</td></tr>
+        </tbody>
+      </table>
+      <div class="callout note"><div class="c-title">Context</div>Optional callout text.</div>
+    </div>
+    -->
+
+    <!-- ═══ PRICING ERROR AUDIT — auto-included on every deep-mode / report run ═══
+         Not on request. If the run is deep mode, these two tables are in the report.
+         Fill from the engine payload: scripts/pricing_error_audit.py -> top_upside /
+         top_downside / clusters / stop_gate / counts.
+         Method: references/pricing-error-audit.md -->
+    <div class="section">
+      <div class="sec-head flag">
+        <div class="sec-mark">±</div>
+        <div class="sec-title">
+          <h2>Pricing Error Audit — Unbooked Nights</h2>
+          <span class="pill pill-flag">571 flags</span>
+        </div>
+      </div>
+
+      <div class="callout note">
+        <div class="c-title">How to read this</div>
+        Every unbooked night in the next 180 days is graded against a <b>band</b>, not a
+        target price. The <b>floor</b> is what this unit actually booked at for that date last year.
+        The <b>ceiling</b> is the top of plausible (floor +30% where the market measures stronger than last year, +20% at par, +10% weaker; this run +30% for Border Point, Rustic Ridge, Loon, Golden Wings and Twelfth, +20% for Butterfield and Havilah). Distance outside the band
+        sets severity: <span class="sev sev-blunder">Blunder</span> 30%+ ·
+        <span class="sev sev-mistake">Mistake</span> 20–30% ·
+        <span class="sev sev-inaccuracy">Inaccuracy</span> 10–20%. Under 10% is noise and is not
+        listed. The <b>Evidence</b> column says which rung of the ladder produced the floor. Anything
+        at step 3 or below is capped at Inaccuracy on purpose, because a weak comparison must not
+        produce a confident flag.
+      </div>
+
+      <div class="callout gold">
+        <div class="c-title">Stop gate — where this is approximating</div>
+        <b>The method holds.</b> Steps 1 to 3 run on real WEKYN bookings (116 stays from last year); step 4 leans on the PriceLabs comp-set median. Where it is approximating: last year's rate is per reservation, so each stay is split across its nights using the weekday and weekend profile from PriceLabs, not a true nightly ledger. That profile is blended across the whole window, not week by week. Market strength is a label read off the PriceLabs occupancy narrative; two homes read "slightly" better or worse and were treated as at par. The ceiling is a rule, not a booking anyone has made. Last-year coverage is thin on Rustic Ridge (47 nights), Havilah (37), Loon (31), Butterfield (2) and Twelfth (0), so their flags lean on steps 2 to 4 and should be read as softer. <b>Loon Cabin's under-floor flags are inflated this week:</b> its comp set changed to a 181-home five-bedroom set with a $568 median, up from $392, and step 4 uses that median as the floor. Pinewood Lake Retreat was skipped because it has no PriceLabs listing.
+        <!-- INJECT: the stop_gate verdict plus its approximating_here bullets, in prose.
+             Always present. Never drop it to save space — it is the honesty of the section. -->
+      </div>
+
+      <div class="sub-head">Overpriced — above the ceiling</div>
+      <div class="tbl-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:14%">Listing</th>
+              <th style="width:9%">Date</th>
+              <th style="width:5%">Days out</th>
+              <th style="width:7%">Was</th>
+              <th style="width:7%">Floor</th>
+              <th style="width:7%">Ceiling</th>
+              <th style="width:6%">Outside</th>
+              <th style="width:9%">Severity</th>
+              <th style="width:11%">Evidence</th>
+              <th>Why</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="row-inaccuracy"><td>Border Point Lodge</td><td>Tue 2027-06-08</td><td>176</td><td class="pea-was">$963</td><td class="pea-band">$341</td><td class="pea-band">$443</td><td class="pea-pct">+117%</td><td><span class="sev sev-inaccuracy">Inaccuracy</span></td><td class="pea-step">Step 4, market only</td><td class="pea-why">Market median $383 × Tue profile 0.89 (PriceLabs comp set). Band $341-$443 (ceiling = floor +30%, market stronger). Severity capped at INACCURACY by the evidence step.</td></tr>
+<tr class="row-blunder"><td>Havilah House</td><td>Sat 2027-01-30</td><td>47</td><td class="pea-was">$481</td><td class="pea-band">$192</td><td class="pea-band">$230</td><td class="pea-pct">+109%</td><td><span class="sev sev-blunder">Blunder</span></td><td class="pea-step">Step 1, same date last year</td><td class="pea-why">Booked 2026-01-31 at $192/night (2-night stay, $386 rent, split by weekday profile). Band $192-$230 (ceiling = floor +20%, market at par).</td></tr>
+<tr class="row-blunder"><td>Havilah House</td><td>Fri 2027-01-29</td><td>46</td><td class="pea-was">$479</td><td class="pea-band">$194</td><td class="pea-band">$233</td><td class="pea-pct">+106%</td><td><span class="sev sev-blunder">Blunder</span></td><td class="pea-step">Step 1, same date last year</td><td class="pea-why">Booked 2026-01-30 at $194/night (2-night stay, $386 rent, split by weekday profile). Band $194-$233 (ceiling = floor +20%, market at par).</td></tr>
+<tr class="row-blunder"><td>Border Point Lodge</td><td>Tue 2027-05-25</td><td>162</td><td class="pea-was">$623</td><td class="pea-band">$255</td><td class="pea-band">$331</td><td class="pea-pct">+88%</td><td><span class="sev sev-blunder">Blunder</span></td><td class="pea-step">Step 2, comparable dates</td><td class="pea-why">Median of 4 comparable Tuesday nights in Spring shoulder last year, holidays and event dates excluded. Band $255-$331 (ceiling = floor +30%, market stronger).</td></tr>
+<tr class="row-blunder"><td>Border Point Lodge</td><td>Wed 2027-05-26</td><td>163</td><td class="pea-was">$627</td><td class="pea-band">$259</td><td class="pea-band">$336</td><td class="pea-pct">+86%</td><td><span class="sev sev-blunder">Blunder</span></td><td class="pea-step">Step 2, comparable dates</td><td class="pea-why">Median of 5 comparable Wednesday nights in Spring shoulder last year, holidays and event dates excluded. Band $259-$336 (ceiling = floor +30%, market stronger).</td></tr>
+<tr class="row-blunder"><td>Border Point Lodge</td><td>Mon 2027-05-24</td><td>161</td><td class="pea-was">$616</td><td class="pea-band">$261</td><td class="pea-band">$339</td><td class="pea-pct">+82%</td><td><span class="sev sev-blunder">Blunder</span></td><td class="pea-step">Step 2, comparable dates</td><td class="pea-why">Median of 3 comparable Monday nights in Spring shoulder last year, holidays and event dates excluded. Band $261-$339 (ceiling = floor +30%, market stronger).</td></tr>
+<tr class="row-inaccuracy"><td>Havilah House</td><td>Mon 2027-06-07</td><td>175</td><td class="pea-was">$1,024</td><td class="pea-band">$493</td><td class="pea-band">$592</td><td class="pea-pct">+73%</td><td><span class="sev sev-inaccuracy">Inaccuracy</span></td><td class="pea-step">Step 4, market only</td><td class="pea-why">Market median $544 × Mon profile 0.91 (PriceLabs comp set). Band $493-$592 (ceiling = floor +20%, market at par). Severity capped at INACCURACY by the evidence step.</td></tr>
+<tr class="row-inaccuracy"><td>Havilah House</td><td>Sun 2027-06-06</td><td>174</td><td class="pea-was">$1,082</td><td class="pea-band">$527</td><td class="pea-band">$633</td><td class="pea-pct">+71%</td><td><span class="sev sev-inaccuracy">Inaccuracy</span></td><td class="pea-step">Step 4, market only</td><td class="pea-why">Market median $544 × Sun profile 0.97 (PriceLabs comp set). Band $527-$633 (ceiling = floor +20%, market at par). Severity capped at INACCURACY by the evidence step.</td></tr>
+<tr class="row-inaccuracy"><td>Twelfth &amp; Home</td><td>Sun 2027-05-30</td><td>167</td><td class="pea-was">$417</td><td class="pea-band">$204</td><td class="pea-band">$265</td><td class="pea-pct">+58%</td><td><span class="sev sev-inaccuracy">Inaccuracy</span></td><td class="pea-step">Step 4, market only</td><td class="pea-why">Market median $206 × Sun profile 0.99 (PriceLabs comp set). Band $204-$265 (ceiling = floor +30%, market stronger). Severity capped at INACCURACY by the evidence step.</td></tr>
+<tr class="row-inaccuracy"><td>Rustic Ridge Lodge</td><td>Thu 2027-05-27</td><td>164</td><td class="pea-was">$541</td><td class="pea-band">$276</td><td class="pea-band">$359</td><td class="pea-pct">+51%</td><td><span class="sev sev-inaccuracy">Inaccuracy</span></td><td class="pea-step">Step 3, sibling homes</td><td class="pea-why">Size-adjusted median of 2 siblings (Loon Cabin, Border Point Lodge) on 2026-05-28; used ahead of step 2 , date sits beside an event window. Band $276-$359 (ceiling = floor +30%, market stronger). Severity capped at INACCURACY by the evidence step.</td></tr>
+            <!-- INJECT: one row per flag, ranked by % outside the band, max 4 per property.
+                 TEN columns, in this order, every row:
+                 Listing · Date · Days out · Was · Floor · Ceiling · % outside · Severity ·
+                 Evidence step · Why. Floor and Ceiling stay SEPARATE cells — the band is two
+                 numbers and the reader needs to see which end the price missed.
+                 tr class: row-blunder | row-mistake | row-inaccuracy
+                 sev span: sev-blunder | sev-mistake | sev-inaccuracy
+            <tr class="row-blunder">
+              <td>Border Point Lodge</td>
+              <td>Fri 2027-01-29</td>
+              <td>112</td>
+              <td class="pea-was">$502</td>
+              <td class="pea-band">$199</td>
+              <td class="pea-band">$239</td>
+              <td class="pea-pct">+110%</td>
+              <td><span class="sev sev-blunder">Blunder</span></td>
+              <td class="pea-step">Step 1 — same date LY</td>
+              <td class="pea-why">Booked 2026-01-30 at $199/night (2-night stay, $400 rent, split by weekday profile). Market at par, so ceiling is floor +20%.</td>
+            </tr>
+            -->
+          </tbody>
+        </table>
+      </div>
+      <div class="callout urgent"><div class="c-title">Shared causes</div>Border Point's Blunders are two groups, not 17 decisions: Jan 29-30 and Mar 7-12 sit 33% to 71% over what those exact nights booked for last year (cheap 2-night and 6-night winter stays), and May 24-26 runs 82% to 88% over comparable spring midweeks because the Memorial Day lead-in is priced by the algorithm itself. Havilah's Jan 29-30 has the same last-year cause. PriceLabs reads those nights as good demand and we are at or under the algorithm, so R58 holds: watch them, and trim if they are still open 21 days out. Twelfth has 52 over-ceiling nights, all step 4, which is the same story as R56.</div>
+      <!-- INJECT: when several rows share one cause, one line saying so:
+      <div class="callout urgent"><div class="c-title">Shared cause</div>
+        31 of these sit in March on one listing — that is one seasonal setting, not 31 decisions. Fix the setting, not the dates.
+      </div> -->
+
+      <div class="sub-head">Underpriced — below the floor</div>
+      <div class="tbl-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:14%">Listing</th>
+              <th style="width:9%">Date</th>
+              <th style="width:5%">Days out</th>
+              <th style="width:7%">Was</th>
+              <th style="width:7%">Floor</th>
+              <th style="width:7%">Ceiling</th>
+              <th style="width:6%">Outside</th>
+              <th style="width:9%">Severity</th>
+              <th style="width:11%">Evidence</th>
+              <th>Why</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="row-inaccuracy"><td>Loon Cabin</td><td>Tue 2026-12-15</td><td>1</td><td class="pea-was">$153</td><td class="pea-band">$516</td><td class="pea-band">$671</td><td class="pea-pct">-70%</td><td><span class="sev sev-inaccuracy">Inaccuracy</span></td><td class="pea-step">Step 4, market only</td><td class="pea-why">Market median $568 × Tue profile 0.91 (PriceLabs comp set). Band $516-$671 (ceiling = floor +30%, market stronger). Severity capped at INACCURACY by the evidence step.</td></tr>
+<tr class="row-inaccuracy"><td>Loon Cabin</td><td>Sun 2027-01-03</td><td>20</td><td class="pea-was">$192</td><td class="pea-band">$561</td><td class="pea-band">$729</td><td class="pea-pct">-66%</td><td><span class="sev sev-inaccuracy">Inaccuracy</span></td><td class="pea-step">Step 4, market only</td><td class="pea-why">Market median $568 × Sun profile 0.99 (PriceLabs comp set). Band $561-$729 (ceiling = floor +30%, market stronger). Severity capped at INACCURACY by the evidence step.</td></tr>
+<tr class="row-inaccuracy"><td>Loon Cabin</td><td>Fri 2027-01-08</td><td>25</td><td class="pea-was">$241</td><td class="pea-band">$644</td><td class="pea-band">$837</td><td class="pea-pct">-63%</td><td><span class="sev sev-inaccuracy">Inaccuracy</span></td><td class="pea-step">Step 4, market only</td><td class="pea-why">Market median $568 × Fri profile 1.13 (PriceLabs comp set). Band $644-$837 (ceiling = floor +30%, market stronger). Severity capped at INACCURACY by the evidence step.</td></tr>
+<tr class="row-inaccuracy"><td>Loon Cabin</td><td>Thu 2027-01-07</td><td>24</td><td class="pea-was">$217</td><td class="pea-band">$568</td><td class="pea-band">$738</td><td class="pea-pct">-62%</td><td><span class="sev sev-inaccuracy">Inaccuracy</span></td><td class="pea-step">Step 4, market only</td><td class="pea-why">Market median $568 × Thu profile 1.00 (PriceLabs comp set). Band $568-$738 (ceiling = floor +30%, market stronger). Severity capped at INACCURACY by the evidence step.</td></tr>
+<tr class="row-inaccuracy"><td>Butterfield Retreat</td><td>Fri 2027-02-05</td><td>53</td><td class="pea-was">$312</td><td class="pea-band">$767</td><td class="pea-band">$921</td><td class="pea-pct">-59%</td><td><span class="sev sev-inaccuracy">Inaccuracy</span></td><td class="pea-step">Step 3, sibling homes</td><td class="pea-why">Size-adjusted median of 2 siblings (Rustic Ridge Lodge, Border Point Lodge) on 2026-02-06. Band $767-$921 (ceiling = floor +20%, market at par). Severity capped at INACCURACY by the evidence step.</td></tr>
+<tr class="row-inaccuracy"><td>Butterfield Retreat</td><td>Thu 2027-02-04</td><td>52</td><td class="pea-was">$278</td><td class="pea-band">$673</td><td class="pea-band">$808</td><td class="pea-pct">-59%</td><td><span class="sev sev-inaccuracy">Inaccuracy</span></td><td class="pea-step">Step 3, sibling homes</td><td class="pea-why">Size-adjusted median of 2 siblings (Rustic Ridge Lodge, Border Point Lodge) on 2026-02-05. Band $673-$808 (ceiling = floor +20%, market at par). Severity capped at INACCURACY by the evidence step.</td></tr>
+<tr class="row-inaccuracy"><td>Butterfield Retreat</td><td>Thu 2026-12-17</td><td>3</td><td class="pea-was">$224</td><td class="pea-band">$507</td><td class="pea-band">$608</td><td class="pea-pct">-56%</td><td><span class="sev sev-inaccuracy">Inaccuracy</span></td><td class="pea-step">Step 4, market only</td><td class="pea-why">Market median $504 × Thu profile 1.01 (PriceLabs comp set). Band $507-$608 (ceiling = floor +20%, market at par). Severity capped at INACCURACY by the evidence step.</td></tr>
+<tr class="row-inaccuracy"><td>Butterfield Retreat</td><td>Fri 2027-01-22</td><td>39</td><td class="pea-was">$304</td><td class="pea-band">$615</td><td class="pea-band">$739</td><td class="pea-pct">-51%</td><td><span class="sev sev-inaccuracy">Inaccuracy</span></td><td class="pea-step">Step 4, market only</td><td class="pea-why">Market median $504 × Fri profile 1.22 (PriceLabs comp set). Band $615-$739 (ceiling = floor +20%, market at par). Severity capped at INACCURACY by the evidence step.</td></tr>
+<tr class="row-inaccuracy"><td>Havilah House</td><td>Thu 2027-02-04</td><td>52</td><td class="pea-was">$403</td><td class="pea-band">$727</td><td class="pea-band">$872</td><td class="pea-pct">-45%</td><td><span class="sev sev-inaccuracy">Inaccuracy</span></td><td class="pea-step">Step 3, sibling homes</td><td class="pea-why">Size-adjusted median of 2 siblings (Rustic Ridge Lodge, Border Point Lodge) on 2026-02-05. Band $727-$872 (ceiling = floor +20%, market at par). Severity capped at INACCURACY by the evidence step.</td></tr>
+<tr class="row-inaccuracy"><td>Havilah House</td><td>Thu 2026-12-17</td><td>3</td><td class="pea-was">$307</td><td class="pea-band">$537</td><td class="pea-band">$644</td><td class="pea-pct">-43%</td><td><span class="sev sev-inaccuracy">Inaccuracy</span></td><td class="pea-step">Step 4, market only</td><td class="pea-why">Market median $544 × Thu profile 0.99 (PriceLabs comp set). Band $537-$644 (ceiling = floor +20%, market at par). Severity capped at INACCURACY by the evidence step.</td></tr>
+            <!-- INJECT: same row shape as the upside table. -->
+          </tbody>
+        </table>
+      </div>
+      <div class="callout urgent"><div class="c-title">Shared causes</div>Loon Cabin (164 flags) and Butterfield (152) make up most of this table, month after month from January to May. That is one comp-set median per home, not 300 separate decisions. Both homes are also above the algorithm and not booking, so do not read this table as "raise Loon and Butterfield". The rows that rest on our own bookings are the ones to act on: Havilah Mar 11-13 (R65) and Border Point's late-December nights, which are simply last-minute now.</div>
+
+      <div class="callout note">
+        <div class="c-title">Scope</div>
+        7 listings audited · 1,138 unbooked nights examined · 571 flags (133 over the ceiling, 438 under the floor) · 35 Blunders, 30 Mistakes, 506 Inaccuracies · by evidence: step 1 = 62, step 2 = 62, step 3 = 71, step 4 = 376 · 0 nights skipped for want of evidence · 19 owner or maintenance blocks kept out of last year's floors · skipped for no price ladder: Pinewood Lake Retreat and Anderson Court · excluded by standing rule: Avari's Crossing. Tables show the top 10 each way, at most 4 rows per home. Full ranked list: Revenue Management/revenue-manager-data/sessions/pricing-error-audit-20261214.xlsx
+        <!-- INJECT: listings audited, unbooked nights examined, flag counts by severity and by
+             evidence step, dates skipped for want of evidence, and any property skipped for having
+             no PriceLabs listing — named, never silently dropped. Full ranked list:
+             sessions/pricing-error-audit-20261214.xlsx -->
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="sec-head flag">
+        <div class="sec-mark">→</div>
+        <div class="sec-title"><h2>Recommended Actions</h2><span class="pill pill-flag">13</span></div>
+      </div>
+      <div class="action urgent">
+        <div class="a-id">R59</div>
+        <div class="a-body">
+          <div class="a-title">Loon Cabin: bring December back to earth</div>
+          <div class="a-detail">Dec 15-22 to the algorithm ($151 to $167, now $224 to $250). Christmas Dec 23-30 down to about $290, the Airbnb first-page median (now $265 to $340). If nothing lands by Friday Dec 18, take Christmas to algorithm +15%. This is a big swing on several nights, all of it toward the algorithm. Evidence: zero pickup in 30 days, 0% Airbnb booking rate three months running, RevPAR $15 vs $115 last year. Stake: 16 open December nights asking about $4,400.</div>
+          <div class="a-tags"><span class="tag tag-impact-high">High Impact</span><span class="tag tag-api">API: say "apply R59"</span><span class="tag tag-when">Today</span></div>
+        </div>
+      </div>
+<div class="action urgent">
+        <div class="a-id">R61</div>
+        <div class="a-body">
+          <div class="a-title">Butterfield: sell Christmas week</div>
+          <div class="a-detail">Dec 15-22 to the algorithm ($202 to $242, now $222 to $294). Dec 23-28 to within 10% of the algorithm (about $310 to $370, now $322 to $410). Keep the 2-night minimum. Evidence: rank #1 with a 15.7% click-through but a 6.7% booking rate vs 27.3% for similar homes; December $0 against a $1,973 plan. Stake: eight Christmas nights asking $3,048.</div>
+          <div class="a-tags"><span class="tag tag-impact-high">High Impact</span><span class="tag tag-api">API: say "apply R61"</span><span class="tag tag-when">Today</span></div>
+        </div>
+      </div>
+<div class="action urgent">
+        <div class="a-id">R62</div>
+        <div class="a-body">
+          <div class="a-title">Border Point: open up Dec 23-26</div>
+          <div class="a-detail">Drop the minimum stay on Dec 23-26 from 4 nights to 2. The hole is exactly four nights between a booking and the owner hold, so a 4-night minimum means only one stay shape can fit, 9 days out. Leave the prices; Dec 23 is already under the algorithm. The January and February weekend trim from last week is on hold: three bookings came in at $370 to $498 after Neil's overrides. Stake: four nights asking $1,898.</div>
+          <div class="a-tags"><span class="tag tag-impact-high">High Impact</span><span class="tag tag-api">API: say "apply R62"</span><span class="tag tag-when">Today</span></div>
+        </div>
+      </div>
+<div class="action hot">
+        <div class="a-id">R60</div>
+        <div class="a-body">
+          <div class="a-title">Rustic Ridge: finish the holiday</div>
+          <div class="a-detail">Christmas week sold. For Dec 27-Jan 2: minimum stay 3 down to 2, and Dec 29-Jan 2 from 12% to 18% above the algorithm to no more than 10% above. Stake: seven nights asking $2,522, 13 to 19 days out.</div>
+          <div class="a-tags"><span class="tag tag-impact-med">Med Impact</span><span class="tag tag-api">API: say "apply R60"</span><span class="tag tag-when">This week</span></div>
+        </div>
+      </div>
+<div class="action hot">
+        <div class="a-id">R63</div>
+        <div class="a-body">
+          <div class="a-title">Loon Cabin: confirm the comp set</div>
+          <div class="a-detail">Loon's neighborhood source changed from the 18-home Loon True Compset (median $392) to "ABB: 5 Bedrooms" (181 homes, median $568). If that was on purpose, add a note saying why. If not, switch it back, because this setting can feed live pricing and it makes Loon look cheaper than it is. Neil, this one is yours; Claude will not touch it.</div>
+          <div class="a-tags"><span class="tag tag-impact-high">High Impact</span><span class="tag tag-ui">UI: Neil in PriceLabs</span><span class="tag tag-when">This week</span></div>
+        </div>
+      </div>
+<div class="action hot">
+        <div class="a-id">R56</div>
+        <div class="a-body">
+          <div class="a-title">Twelfth &amp; Home: January and February to the algorithm</div>
+          <div class="a-detail">All 59 open nights are 23% to 29% above the algorithm with nothing booked, and occupancy next 60 days is 10% vs 26% for the market. Bring January and February to the algorithm (weeknights about $131 to $160, now $163 to $206) so the home collects its first reviews. Step back up after 5 to 10 stays. Plan for January is $1,372.</div>
+          <div class="a-tags"><span class="tag tag-impact-high">High Impact</span><span class="tag tag-api">API: say "apply R56"</span><span class="tag tag-when">This week</span></div>
+        </div>
+      </div>
+<div class="action ">
+        <div class="a-id">R26</div>
+        <div class="a-body">
+          <div class="a-title">Golden Wings: 2-night minimum from Jan 12</div>
+          <div class="a-detail">Jan 12 onward carries a 3-night minimum, and Memphis books 0 to 7 days out with an 11% one-night share. Drop to 2 on non-holiday winter nights, release to 1 inside 7 days. Also check Jan 18 at $340 vs a $182 algorithm. Judge by RevPAR on Jan 12-31 vs last year.</div>
+          <div class="a-tags"><span class="tag tag-impact-med">Med Impact</span><span class="tag tag-api">API: say "apply R26"</span><span class="tag tag-when">This week</span></div>
+        </div>
+      </div>
+<div class="action ">
+        <div class="a-id">R64</div>
+        <div class="a-body">
+          <div class="a-title">Havilah: Jan 1-2 to the algorithm</div>
+          <div class="a-detail">Two nights left over after the Christmas stay checks out, priced $660 and $652 against $566 and $573. Last year Jan 1 went for $324 a night. Take both to the algorithm with a 2-night minimum. Stake: $1,139 at algorithm.</div>
+          <div class="a-tags"><span class="tag tag-impact-low">Low Impact</span><span class="tag tag-api">API: say "apply R64"</span><span class="tag tag-when">This week</span></div>
+        </div>
+      </div>
+<div class="action ">
+        <div class="a-id">R65</div>
+        <div class="a-body">
+          <div class="a-title">Havilah: test a lift on Mar 11-13</div>
+          <div class="a-detail">Priced $409 to $497. The same three nights booked last March for $1,995 ($592 to $705 a night). Lift 15% as a first step, about half the gap, and recheck at 45 days out. 87 days out, so there is time to be wrong.</div>
+          <div class="a-tags"><span class="tag tag-impact-low">Low Impact</span><span class="tag tag-api">API: say "apply R65"</span><span class="tag tag-when">This month</span></div>
+        </div>
+      </div>
+<div class="action ">
+        <div class="a-id">R9</div>
+        <div class="a-body">
+          <div class="a-title">Turn on last-minute discounts</div>
+          <div class="a-detail">PriceLabs recommends a last-minute curve on all seven homes (up to 16% over 17 days at Border Point and Rustic Ridge, 18% to 20% at Butterfield, Loon and Havilah, 40% at Golden Wings and Twelfth). All seven are at 0%. Start at about two-thirds of each recommendation. This would do automatically what R59 and R61 are doing by hand.</div>
+          <div class="a-tags"><span class="tag tag-impact-med">Med Impact</span><span class="tag tag-ui">UI: Neil in PriceLabs</span><span class="tag tag-when">This week</span></div>
+        </div>
+      </div>
+<div class="action ">
+        <div class="a-id">R18</div>
+        <div class="a-body">
+          <div class="a-title">Butterfield: confirm the New Year owner hold</div>
+          <div class="a-detail">Dec 31-Jan 2 is blocked for Grant and Colleen, 17 days out. It is the highest-value winter stay on the calendar (Loon has the same nights booked direct for $1,300 rent). Confirm it is firm.</div>
+          <div class="a-tags"><span class="tag tag-impact-med">Med Impact</span><span class="tag tag-ui">UI: Evan or Kay</span><span class="tag tag-when">This week</span></div>
+        </div>
+      </div>
+<div class="action ">
+        <div class="a-id">R14</div>
+        <div class="a-body">
+          <div class="a-title">Notes housekeeping</div>
+          <div class="a-detail">Good progress: dated notes went onto Border Point, Rustic Ridge, Butterfield and Loon this week. Still missing: Twelfth base $272 to $262, Rustic Ridge max $1,500 to $1,590, Loon min $170 to $135.</div>
+          <div class="a-tags"><span class="tag tag-impact-low">Low Impact</span><span class="tag tag-ui">UI: Neil in PriceLabs</span><span class="tag tag-when">This week</span></div>
+        </div>
+      </div>
+<div class="action ">
+        <div class="a-id">R23</div>
+        <div class="a-body">
+          <div class="a-title">Anderson Court and Pinewood Lake Retreat</div>
+          <div class="a-detail">Both still sit in PriceLabs with no price ladder, push off and zero bookings. Onboard or take off the roster.</div>
+          <div class="a-tags"><span class="tag tag-impact-low">Low Impact</span><span class="tag tag-ui">UI: Evan decides</span><span class="tag tag-when">This month</span></div>
+        </div>
+      </div>
+      <!-- INJECT: repeat per action, R-numbered to match the approval vocabulary.
+           action classes: (default) | hot (priority) | urgent (act today)
+           tags: tag-impact-high|med|low · tag-api (Claude executes on approval) · tag-ui (Evan does in UI) · tag-when (timing text)
+      <div class="action hot">
+        <div class="a-id">R1</div>
+        <div class="a-body">
+          <div class="a-title">Action title</div>
+          <div class="a-detail">Why, with numbers, and expected impact in dollars.</div>
+          <div class="a-tags"><span class="tag tag-impact-med">Med Impact</span><span class="tag tag-api">API — say "apply R1"</span><span class="tag tag-when">This week</span></div>
+        </div>
+      </div>
+      -->
+      <div class="callout gold">
+        <div class="c-title">One-word approvals</div>
+        <b>apply R1</b> (or "apply all"): Claude executes it, logs it, and hands you the paste-ready PriceLabs note · <b>skip R2</b>: drop it this cycle · <b>hold R3 until [date]</b>: it comes back on that date.
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="sec-head pass">
+        <div class="sec-mark">✓</div>
+        <div class="sec-title"><h2>What's Working</h2><span class="pill pill-pass">Wins</span></div>
+      </div>
+      <ul class="wins">
+        <li>Thirteen new bookings in the eight days since the last briefing, $15,737 in rent, across five of seven homes.</li>
+<li>Pace flipped. The 90-day window went from 12% behind on nights and 5% behind on rent to 13.5% and 16.9% ahead, with ADR up $11 and RevPAR up 7.3%.</li>
+<li>December is on plan across the portfolio: $19,617 on the books against $19,453 expected.</li>
+<li>Neil's Dec 9 overrides at Border Point were followed by three bookings worth $3,997 at $370 to $498 a night.</li>
+<li>Rustic Ridge sold Christmas week and moved from Yellow to Blue. 90-day rent is $4,603 vs $2,813 last year and RevPAR is $52 vs $32.</li>
+<li>Golden Wings is sold out through Jan 2 with rate and volume both up: RevPAR $164 vs $123 over the next 30 days.</li>
+<li>Havilah's nine-night Christmas stay ($5,337) puts December at 171% of plan.</li>
+<li>Twelfth &amp; Home hosted its first guest, beat its December plan (124%), and picked up a March stay at $317 a night.</li>
+<li>Zero cancellations since Dec 6, after seven in the stretch before.</li>
+<li>The playbook is being kept: four homes got dated PriceLabs notes this week.</li>
+        <!-- INJECT: <li>Win with the number that proves it.</li> -->
+      </ul>
+    </div>
+
+  </div>
+
+  <div class="foot">
+    <span class="fm">WEKYN Stays Revenue Desk</span>
+    <span>WEKYN Portfolio · December 14, 2026 · PriceLabs · OwnerRez · RankBreeze</span>
+  </div>
+
+</div>
+</body>
+</html>
