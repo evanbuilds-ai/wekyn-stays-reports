@@ -617,6 +617,10 @@
   .gradient-text { -webkit-text-fill-color:var(--sol-forest) !important; color:var(--sol-forest) !important; background:none !important; }
   .glass-card, .comp-card, .subject-card, .glass-card-dark, .avoid-break, header { break-inside:avoid; page-break-inside:avoid; }
   .shadow-luxury, .shadow-soft { box-shadow:none !important; }
+  /* wide tables must fit the page, not scroll off it */
+  .overflow-x-auto { overflow:visible !important; }
+  .overflow-x-auto table { font-size:12px !important; }
+  .overflow-x-auto td, .overflow-x-auto th { padding:8px !important; }
 }
 </style>
 </head>
@@ -815,7 +819,7 @@
           <tbody>
             
             <tr style="border-bottom:1px solid #e7e5e4;">
-              <td class="p-3" style="min-width:260px;">
+              <td class="p-3" style="min-width:200px;">
                 <div class="font-extrabold" style="color:#292524;">
                   🛁 Hot Tub
                   <span class="ml-2 text-xs font-bold" style="padding:2px 8px; border-radius:999px;
@@ -826,9 +830,9 @@
                 <div class="text-xs mt-1 leading-relaxed" style="color:#57534e;">The strongest cold-weather booking driver we own. At Border Point it carries the winter calendar — nights that would otherwise be dead inventory — and it is a hard filter in guest search.</div>
                 <div class="text-xs mt-2 leading-relaxed" style="color:#a8794a;"><strong>Tradeoff:</strong> Chemicals and power run about $800/yr, plus per-turn service time.</div>
               </td>
-              <td class="p-3 text-right whitespace-nowrap" style="color:#57534e;">
-                <div class="font-extrabold">$14,000</div>
-                <div class="text-xs mt-1" style="color:#78716c;">Hot tub $11,000 + Electrical $3,000</div>
+              <td class="p-3 text-right" style="color:#57534e;">
+                <div class="font-extrabold whitespace-nowrap">$14,000</div>
+                <div class="text-xs mt-1" style="color:#78716c; max-width:170px; margin-left:auto;">Hot tub $11,000 + Electrical $3,000</div>
               </td>
               <td class="p-3 text-right whitespace-nowrap">
                 <div class="font-extrabold" style="color:var(--sol-forest);">+$15,499</div>
@@ -845,7 +849,7 @@
             </tr>
             
             <tr style="border-bottom:1px solid #e7e5e4;">
-              <td class="p-3" style="min-width:260px;">
+              <td class="p-3" style="min-width:200px;">
                 <div class="font-extrabold" style="color:#292524;">
                   🧖 Sauna
                   <span class="ml-2 text-xs font-bold" style="padding:2px 8px; border-radius:999px;
@@ -856,9 +860,9 @@
                 <div class="text-xs mt-1 leading-relaxed" style="color:#57534e;">Turns a single amenity into a genuine wellness story. Pairs with the hot tub, photographs extremely well, and lifts listing click-through.</div>
                 <div class="text-xs mt-2 leading-relaxed" style="color:#a8794a;"><strong>Tradeoff:</strong> The deck is the hidden cost — it was 40% of our total sauna spend.</div>
               </td>
-              <td class="p-3 text-right whitespace-nowrap" style="color:#57534e;">
-                <div class="font-extrabold">$14,700</div>
-                <div class="text-xs mt-1" style="color:#78716c;">Sauna $6,500 + Electrical $2,200 + Deck $6,000</div>
+              <td class="p-3 text-right" style="color:#57534e;">
+                <div class="font-extrabold whitespace-nowrap">$14,700</div>
+                <div class="text-xs mt-1" style="color:#78716c; max-width:170px; margin-left:auto;">Sauna $6,500 + Electrical $2,200 + Deck $6,000</div>
               </td>
               <td class="p-3 text-right whitespace-nowrap">
                 <div class="font-extrabold" style="color:var(--sol-forest);">+$7,749</div>
@@ -872,7 +876,7 @@
             </tr>
             
             <tr style="border-bottom:1px solid #e7e5e4;">
-              <td class="p-3" style="min-width:260px;">
+              <td class="p-3" style="min-width:200px;">
                 <div class="font-extrabold" style="color:#292524;">
                   🎮 Garage Game Room
                   <span class="ml-2 text-xs font-bold" style="padding:2px 8px; border-radius:999px;
@@ -883,9 +887,9 @@
                 <div class="text-xs mt-1 leading-relaxed" style="color:#57534e;">Adds rainy-day and winter square footage, widening appeal to larger family groups and supporting longer stays.</div>
                 <div class="text-xs mt-2 leading-relaxed" style="color:#a8794a;"><strong>Tradeoff:</strong> Costs the enclosed garage — a real loss in a Minnesota winter that partly offsets the gain. No WEKYN actual behind this figure yet.</div>
               </td>
-              <td class="p-3 text-right whitespace-nowrap" style="color:#57534e;">
-                <div class="font-extrabold">$25,000</div>
-                <div class="text-xs mt-1" style="color:#78716c;">Conversion + furnishings $25,000</div>
+              <td class="p-3 text-right" style="color:#57534e;">
+                <div class="font-extrabold whitespace-nowrap">$25,000</div>
+                <div class="text-xs mt-1" style="color:#78716c; max-width:170px; margin-left:auto;">Conversion + furnishings $25,000</div>
               </td>
               <td class="p-3 text-right whitespace-nowrap">
                 <div class="font-extrabold" style="color:var(--sol-forest);">+$2,894</div>
